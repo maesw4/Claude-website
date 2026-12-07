@@ -1,0 +1,11 @@
+---
+const { items = [] } = Astro.props; // [question, answer][]
+---
+<div class="faq">
+  {items.map(([q, a]) => (
+    <details class="faq__item">
+      <summary><span>{q}</span><i aria-hidden="true"></i></summary>
+      <p>{a}</p>
+    </details>
+  ))}
+</div>

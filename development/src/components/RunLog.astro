@@ -1,0 +1,27 @@
+---
+// Timestamped execution log that plays step by step when scrolled into view.
+const { title, steps = [], done, compact = false } = Astro.props;
+---
+<div class:list={['runlog', { 'runlog--compact': compact }]} data-runlog>
+  <div class="runlog__bar">
+    <span class="mono runlog__title">{title}</span>
+    <span class="runlog__state mono" data-state>
+      <i></i><span data-state-text>Queued</span>
+    </span>
+  </div>
+  <ol class="runlog__list">
+    {steps.map(([t, label, detail], i) => (
+      <li class="runlog__row" data-step style={`--i:${i}`}>
+        <time class="mono">{t}</time>
+        <span class="runlog__mark" aria-hidden="true"></span>
+        <span class="runlog__label">{label}</span>
+        <span class="runlog__detail">{detail}</span>
+      </li>
+    ))}
+  </ol>
+  <div class="runlog__done" data-done>
+    <span class="runlog__ok" aria-hidden="true">✓</span>
+    <span>{done}</span>
+    <button class="runlog__replay mono" type="button" data-replay>Replay ↺</button>
+  </div>
+</div>

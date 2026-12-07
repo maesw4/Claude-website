@@ -1,0 +1,64 @@
+---
+// Node-graph view of a real lead-handling workflow, with an approval gate.
+// Desktop: SVG canvas with a travelling pulse. Mobile: vertical step list.
+const nodes = [
+  { id: 'trigger', x: 20, y: 50, kind: 'Trigger', title: 'New lead arrives', meta: 'Web form · 09:14:02' },
+  { id: 'enrich', x: 240, y: 50, kind: 'Enrich', title: 'Company data', meta: 'KvK · website · LinkedIn' },
+  { id: 'score', x: 460, y: 50, kind: 'AI · Claude', title: 'Score fit & intent', meta: 'Score 86 / 100', lilac: true },
+  { id: 'draft', x: 800, y: 50, kind: 'Agent', title: 'Draft intro email', meta: 'References their hiring post' },
+  { id: 'approve', x: 1040, y: 50, kind: 'Human', title: 'Approve in Slack', meta: 'Lotte · 1 click', gate: true },
+  { id: 'send', x: 1040, y: 236, kind: 'Action', title: 'Send & log to CRM', meta: 'Deal created · task set' },
+  { id: 'nurture', x: 630, y: 236, kind: 'Fallback', title: 'Nurture sequence', meta: 'Score ≤ 70', muted: true },
+];
+const W = 180, H = 76;
+const mid = (n) => n.y + H / 2;
+const main = `M ${20 + W} ${mid(nodes[0])} H 240 M ${240 + W} ${mid(nodes[0])} H 460 M ${460 + W} ${mid(nodes[0])} H 680 M 760 ${mid(nodes[0])} H 800 M ${800 + W} ${mid(nodes[0])} H 1040 M 1130 ${50 + H} V 236`;
+const pulsePath = `M ${20 + W} 88 H 680 L 720 48 L 760 88 H 1130 V 236`;
+---
+<figure class="flow" aria-label="Example workflow: a new lead is enriched, scored by AI, drafted an email, approved by a human in Slack, then sent and logged to the CRM.">
+  <div class="flow__canvas">
+    <svg viewBox="0 0 1240 340" class="flow__svg" aria-hidden="true">
+      <defs>
+        <pattern id="flowdots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="rgba(255,255,255,.07)" /></pattern>
+        <marker id="flowarr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8z" fill="rgba(255,255,255,.35)" /></marker>
+      </defs>
+      <rect width="1240" height="340" fill="url(#flowdots)" />
+      <path d={main} class="flow__edge" marker-end="url(#flowarr)" />
+      <path d="M 720 128 V 236" class="flow__edge flow__edge--muted" marker-end="url(#flowarr)" />
+      <text x="770" y="80" class="flow__lbl">yes</text>
+      <text x="730" y="190" class="flow__lbl">no</text>
+
+      <g class="flow__diamond">
+        <path d="M720 48 760 88 720 128 680 88z" />
+        <text x="720" y="93" text-anchor="middle">&gt; 70?</text>
+      </g>
+
+      {nodes.map((n) => (
+        <g class:list={['flow__node', { 'is-lilac': n.lilac, 'is-gate': n.gate, 'is-muted': n.muted }]} transform={`translate(${n.x} ${n.y})`}>
+          <rect width={W} height={H} rx="8" />
+          <text x="14" y="22" class="flow__kind">{n.kind.toUpperCase()}</text>
+          <text x="14" y="44" class="flow__title">{n.title}</text>
+          <text x="14" y="63" class="flow__meta">{n.meta}</text>
+          {n.gate && <circle cx={W - 16} cy="18" r="4" class="flow__gatedot" />}
+        </g>
+      ))}
+
+      <circle r="5" class="flow__pulse">
+        <animateMotion dur="4.2s" repeatCount="indefinite" path={pulsePath} keyPoints="0;1" keyTimes="0;1" calcMode="linear" />
+      </circle>
+      <circle r="12" class="flow__pulse flow__pulse--halo">
+        <animateMotion dur="4.2s" repeatCount="indefinite" path={pulsePath} />
+      </circle>
+    </svg>
+  </div>
+
+  <ol class="flow__list">
+    {nodes.filter((n) => !n.muted).map((n, i) => (
+      <li class:list={[{ 'is-lilac': n.lilac, 'is-gate': n.gate }]}>
+        <span class="mono">{String(i + 1).padStart(2, '0')} · {n.kind}</span>
+        <b>{n.title}</b>
+        <small>{n.meta}</small>
+      </li>
+    ))}
+  </ol>
+</figure>

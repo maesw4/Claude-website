@@ -1,0 +1,321 @@
+---
+import Base from '../layouts/Base.astro';
+import AppWindow from '../components/AppWindow.astro';
+import StackStrip from '../components/StackStrip.astro';
+import FlowCanvas from '../components/FlowCanvas.astro';
+import RunLog from '../components/RunLog.astro';
+import Process from '../components/Process.astro';
+import Metrics from '../components/Metrics.astro';
+import CTA from '../components/CTA.astro';
+import { solutions, categories } from '../data/solutions.js';
+import { links } from '../data/site.js';
+
+const cat = Object.fromEntries(categories.map((c) => [c.id, c.name]));
+const s = Object.fromEntries(solutions.map((x) => [x.slug, x]));
+---
+<Base>
+  {/* ============ HERO ============ */}
+  <section class="hero">
+    <div class="hero__grid-bg" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hero__top">
+        <span class="eyebrow" data-reveal>Free CRM · Custom systems · One team</span>
+        <h1 class="display hero__title" data-reveal style="--d:60ms">
+          Your business<br />deserves <span class="hl">better<br class="br-m" /> software.</span>
+        </h1>
+        <div class="hero__row">
+          <p class="lead hero__lead" data-reveal style="--d:120ms">
+            Start today on <strong>our CRM, free and with no expiry</strong>. When you need something no product sells,
+            we engineer it: <strong>AI agents, automations and custom software</strong> that run quietly in the background.
+          </p>
+          <div class="hero__ctas" data-reveal style="--d:180ms">
+            <div class="btn-row">
+              <a href={links.crmSignup} class="btn btn--primary btn--lg" rel="noopener">Start free <span class="arr">→</span></a>
+              <a href="/audit" class="btn btn--ghost btn--lg">Book a free audit</a>
+            </div>
+            <div class="reassure"><span>No credit card</span><span>Custom builds live in weeks</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="hero__shot" data-reveal style="--d:260ms">
+        <AppWindow id="hero-app" tab="overview" />
+        <div class="hero__caption" aria-hidden="true">Live preview, <b>click around</b>: drag deals, tick tasks, search contacts</div>
+      </div>
+    </div>
+  </section>
+
+  <StackStrip />
+
+  {/* ============ TWO DOORS ============ */}
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div>
+          <div class="fig" data-reveal><b>FIG. 01</b> Two ways in</div>
+          <h2 class="h2" data-reveal>Start free.<br />Scale custom.</h2>
+        </div>
+        <p class="lead" data-reveal style="--d:80ms">
+          Most businesses need proper software before they need custom software. So we built both: a CRM anyone can start on today,
+          and a studio for everything a product can’t do.
+        </p>
+      </div>
+
+      <div class="doors" data-reveal>
+        <div class="door">
+          <div class="door__top"><span class="tag tag--lilac">Product</span><span class="mono small">€0 · forever</span></div>
+          <h3 class="h2 door__title">The free CRM</h3>
+          <p class="body">Contacts, deals, pipeline, tasks and follow-ups in one clean workspace. No trial, no card, no seat tax.</p>
+          <div class="door__visual" aria-hidden="true">
+            <div class="minipipe">
+              <div class="minipipe__col"><span>Lead</span><div class="minipipe__card"></div><div class="minipipe__card"></div><div class="minipipe__card"></div></div>
+              <div class="minipipe__col"><span>Qualified</span><div class="minipipe__card"></div><div class="minipipe__card is-lilac"></div></div>
+              <div class="minipipe__col"><span>Proposal</span><div class="minipipe__card"></div><div class="minipipe__card"></div></div>
+              <div class="minipipe__col"><span>Won</span><div class="minipipe__card"></div></div>
+            </div>
+          </div>
+          <ul class="door__list">
+            <li>For teams leaving spreadsheets and sticky notes behind</li>
+            <li>Set up in minutes, with nothing to install</li>
+          </ul>
+          <div class="door__foot">
+            <div class="btn-row">
+              <a href={links.crmSignup} class="btn btn--primary" rel="noopener">Start free <span class="arr">→</span></a>
+              <a href="/crm" class="link-arrow">Tour the CRM <span class="arr">→</span></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="door door--studio">
+          <div class="door__top"><span class="tag">Studio</span><span class="mono small">Fixed quote · you own it</span></div>
+          <h3 class="h2 door__title">Custom systems</h3>
+          <p class="body">AI agents, automations, integrations and software built around how your business actually runs, in code you own.</p>
+          <div class="door__visual" aria-hidden="true">
+            <pre class="term"><span class="c"># invoice-flow · today</span>
+<span class="k">▸</span> <span class="w">48 invoices</span> received, read, matched
+<span class="k">▸</span> <span class="w">46</span> booked automatically
+<span class="k">▸</span> <span class="w">2</span> sent to Lotte for approval
+<span class="g">✓ 9.6 hours of admin, gone</span></pre>
+          </div>
+          <ul class="door__list">
+            <li>For businesses whose edge is a process no SaaS understands</li>
+            <li>Engineered, tested and monitored. Not glued together.</li>
+          </ul>
+          <div class="door__foot">
+            <div class="btn-row">
+              <a href="/audit" class="btn btn--white">Book a free audit <span class="arr">→</span></a>
+              <a href="/solutions" class="link-arrow">Explore solutions <span class="arr">→</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* ============ PROBLEM ============ */}
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div>
+          <div class="fig" data-reveal><b>FIG. 02</b> The problem</div>
+          <h2 class="h2" data-reveal>Systems that<br />never spoke.</h2>
+        </div>
+        <p class="lead" data-reveal style="--d:80ms">
+          Growing businesses don’t lack tools. They have too many, none of them connected, and a team that quietly became the glue between them.
+        </p>
+      </div>
+      <div class="problem">
+        <div class="problem__item" data-reveal>
+          <div class="problem__n">5<small>tools</small></div>
+          <h3>One customer, five versions</h3>
+          <p>Shop, CRM, inbox, accounting and a spreadsheet each hold a slightly different truth.</p>
+        </div>
+        <div class="problem__item" data-reveal style="--d:80ms">
+          <div class="problem__n">Mon<small>9:00</small></div>
+          <h3>The report rebuilt by hand</h3>
+          <p>Every week someone exports, pastes and formats the same numbers. Then does it again.</p>
+        </div>
+        <div class="problem__item" data-reveal style="--d:160ms">
+          <div class="problem__n">0<small>alerts</small></div>
+          <h3>Automations that fail silently</h3>
+          <p>The zap broke three weeks ago. Nobody noticed until a customer did.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* ============ HOW IT RUNS ============ */}
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div>
+          <div class="fig" data-reveal><b>FIG. 03</b> What we build</div>
+          <h2 class="h2" data-reveal>Software that works<br /><span class="hl">in the background.</span></h2>
+        </div>
+        <p class="lead" data-reveal style="--d:80ms">
+          Here’s a real pattern we ship: a lead arrives, gets researched and scored, and a personal email is drafted.
+          A human approves it in one click. <strong>Seconds instead of a morning.</strong>
+        </p>
+      </div>
+      <div data-reveal><FlowCanvas /></div>
+      <div class="show">
+        <div data-reveal>
+          <RunLog
+            title="lead-flow · run #2,418"
+            steps={[
+              ['09:14:02', 'Lead received', 'Web form · Mila Visser, Visser Installaties'],
+              ['09:14:03', 'Company enriched', '42 employees · hiring 3 installers'],
+              ['09:14:05', 'AI scored', '86 / 100 · strong fit, active intent'],
+              ['09:14:07', 'Email drafted', 'Mentions their hiring post'],
+              ['09:16:40', 'Approved in Slack', 'Lotte · 1 click'],
+              ['09:16:41', 'Sent & logged', 'CRM deal + follow-up task on Friday'],
+            ]}
+            done="Lead answered in 2m 39s · industry average is hours"
+          />
+        </div>
+        <div class="show__note" data-reveal style="--d:80ms">
+          <span class="mono small">Why this matters</span>
+          <h3>Engineered like infrastructure, not glued like a zap.</h3>
+          <ul>
+            <li><span><b>Versioned code</b> with tests, retries and error handling</span></li>
+            <li><span><b>Humans approve</b> anything with outside impact</span></li>
+            <li><span><b>Every run logged</b>, so you can see what happened and why</span></li>
+            <li><span><b>You own it</b>: the repo, the data, the hosting account</span></li>
+          </ul>
+          <a href="/solutions/workflow-automation" class="link-arrow">How we automate workflows <span class="arr">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* ============ CAPABILITIES BENTO ============ */}
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div>
+          <div class="fig" data-reveal><b>FIG. 04</b> Capabilities</div>
+          <h2 class="h2" data-reveal>Business infrastructure,<br />engineered around you.</h2>
+        </div>
+        <p class="lead" data-reveal style="--d:80ms">Six things we build most. Every one starts from your process, not a template.</p>
+      </div>
+      <div class="bento" data-reveal>
+        <a href="/solutions/ai-agents" class="bento__tile bento__tile--wide">
+          <span class="mono bento__cat">{cat.ai}</span>
+          <h3>{s['ai-agents'].name}</h3>
+          <div class="bento__viz viz-chat" aria-hidden="true">
+            <span class="u">Where is my order 10482?</span>
+            <span class="a">It’s out for delivery with PostNL, arriving between 14:00–16:00 today.</span>
+          </div>
+          <p>{s['ai-agents'].short}</p>
+          <span class="bento__go">Explore <span class="arr">→</span></span>
+        </a>
+        <a href="/solutions/custom-crm" class="bento__tile bento__tile--wide">
+          <span class="mono bento__cat">{cat.software}</span>
+          <h3>{s['custom-crm'].name}</h3>
+          <div class="bento__viz viz-bars" aria-hidden="true">
+            {[30, 42, 38, 55, 48, 66, 60, 78, 72, 92].map((h) => <i style={`height:${h}%`}></i>)}
+          </div>
+          <p>{s['custom-crm'].short}</p>
+          <span class="bento__go">Explore <span class="arr">→</span></span>
+        </a>
+        <a href="/solutions/lead-generation" class="bento__tile">
+          <span class="mono bento__cat">{cat.ai}</span>
+          <h3>{s['lead-generation'].name}</h3>
+          <p>{s['lead-generation'].short}</p>
+          <span class="bento__go">Explore <span class="arr">→</span></span>
+        </a>
+        <a href="/solutions/workflow-automation" class="bento__tile">
+          <span class="mono bento__cat">{cat.automation}</span>
+          <h3>{s['workflow-automation'].name}</h3>
+          <div class="bento__viz viz-nodes" aria-hidden="true"><span>Inbox</span><i></i><span class="on">Parse</span><i></i><span>Book</span></div>
+          <p>{s['workflow-automation'].short}</p>
+          <span class="bento__go">Explore <span class="arr">→</span></span>
+        </a>
+        <a href="/solutions/api-integrations" class="bento__tile">
+          <span class="mono bento__cat">{cat.data}</span>
+          <h3>{s['api-integrations'].name}</h3>
+          <div class="bento__viz viz-code" aria-hidden="true"><span class="k">POST</span> <span class="w">/webhooks/order.paid</span><br />→ crm · accounting · stock <span class="k">✓</span></div>
+          <p>{s['api-integrations'].short}</p>
+          <span class="bento__go">Explore <span class="arr">→</span></span>
+        </a>
+        <a href="/solutions/custom-software" class="bento__tile bento__tile--full">
+          <span class="mono bento__cat">{cat.apps}</span>
+          <h3>{s['custom-software'].name}</h3>
+          <p>{s['custom-software'].short} Client portals, quoting tools, internal dashboards, AI-powered products.</p>
+          <span class="bento__go">Explore <span class="arr">→</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  {/* ============ PROCESS ============ */}
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div>
+          <div class="fig" data-reveal><b>FIG. 05</b> Process</div>
+          <h2 class="h2" data-reveal>From mess<br />to flow.</h2>
+        </div>
+        <p class="lead" data-reveal style="--d:80ms">Five steps, each with something concrete in your hands. You approve a fixed quote before we write production code.</p>
+      </div>
+      <Process />
+    </div>
+  </section>
+
+  {/* ============ RESULTS (paper) ============ */}
+  <section class="section paper">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div>
+          <div class="fig" data-reveal><b>FIG. 06</b> Results</div>
+          <h2 class="h2" data-reveal>Measured in hours<br />and euros.</h2>
+        </div>
+        <div data-reveal style="--d:80ms">
+          <p class="lead">Not “efficiency gains”. Real numbers from systems we built for real clients.</p>
+          <a href="/work" class="link-arrow" style="margin-top:20px">Read the case studies <span class="arr">→</span></a>
+        </div>
+      </div>
+      <Metrics />
+    </div>
+  </section>
+
+  {/* ============ PRINCIPLES ============ */}
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div>
+          <div class="fig" data-reveal><b>FIG. 07</b> Principles</div>
+          <h2 class="h2" data-reveal>Not another<br />automation agency.</h2>
+        </div>
+        <p class="lead" data-reveal style="--d:80ms">Plenty of agencies resell no-code platforms. We’re engineers. Here’s what that changes for you.</p>
+      </div>
+      <div class="principles">
+        <div class="principle" data-reveal><span class="principle__n">01</span><div><h3>Engineering first</h3><p>Real code with tests, version control and monitoring. It doesn’t break when a platform changes its pricing or its API.</p></div></div>
+        <div class="principle" data-reveal style="--d:80ms"><span class="principle__n">02</span><div><h3>Custom by default</h3><p>We map how you work before choosing any tool. No templates forced onto your process.</p></div></div>
+        <div class="principle" data-reveal><span class="principle__n">03</span><div><h3>You own everything</h3><p>Your repository, your data, your hosting account. If a vendor shuts down tomorrow, your systems keep running.</p></div></div>
+        <div class="principle" data-reveal style="--d:80ms"><span class="principle__n">04</span><div><h3>Honest about fit</h3><p>If an off-the-shelf tool, or our free CRM, solves it, we’ll tell you. Custom only when it pays for itself.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  {/* ============ INTAKE ============ */}
+  <section class="section section--tight">
+    <div class="wrap" style="max-width: 900px;">
+      <div class="fig" data-reveal><b>FIG. 08</b> Start here</div>
+      <h2 class="h2" style="margin: 24px 0 28px;" data-reveal>What do you want gone?</h2>
+      <form class="intake" data-intake data-reveal>
+        <span class="intake__prompt" aria-hidden="true">&gt;</span>
+        <label for="intake-in" class="sr-only">Describe the work you want automated</label>
+        <input id="intake-in" type="text" placeholder="e.g. copying web-form leads into our CRM by hand" autocomplete="off" />
+        <button class="btn btn--primary" type="submit">Get my audit <span class="arr">→</span></button>
+      </form>
+      <div class="intake-ex" data-reveal style="--d:80ms">
+        <button type="button" data-example="Typing supplier invoices into our accounting software">Typing invoices into accounting</button>
+        <button type="button" data-example="Answering the same customer questions on WhatsApp all day">Answering the same questions</button>
+        <button type="button" data-example="Building the weekly sales report by hand">Building the weekly report</button>
+        <button type="button" data-example="Researching leads before every sales call">Researching every lead</button>
+      </div>
+    </div>
+  </section>
+
+  <CTA variant="both" />
+</Base>

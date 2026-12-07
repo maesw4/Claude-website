@@ -1,0 +1,21 @@
+---
+// Metric wall built from the case-study data so numbers never disagree across pages.
+import { caseById } from '../data/cases.js';
+const picks = Astro.props.picks ?? [
+  ['logistics', 0], ['leadgen', 0], ['support', 0], ['outreach', 0], ['homemade', 0], ['logistics', 2],
+];
+const items = picks.map(([id, i]) => ({ ...caseById[id].metrics[i], client: caseById[id].client }));
+---
+<div class="metrics">
+  {items.map((m, i) => (
+    <div class="metric" data-reveal style={`--d:${(i % 3) * 80}ms`}>
+      <div class="metric__v">{m.value}<sup>{i + 1}</sup></div>
+      <div class="metric__l">{m.label}</div>
+      <div class="metric__c mono">{m.client}</div>
+    </div>
+  ))}
+</div>
+<p class="metrics__note small">
+  {items.map((m, i) => <span><sup>{i + 1}</sup> {m.client}. </span>)}
+  Figures as reported in AutoFlow Studio’s published case studies.
+</p>

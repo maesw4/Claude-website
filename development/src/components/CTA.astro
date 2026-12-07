@@ -1,0 +1,27 @@
+---
+import { links } from '../data/site.js';
+const {
+  variant = 'audit', // 'audit' | 'crm' | 'both'
+  title = ['Your business deserves', 'better software.'],
+  lead = 'Book a free 30-minute audit. We’ll map where your hours go and show you exactly what we’d build first, whether or not you hire us.',
+} = Astro.props;
+---
+<section class="section cta glow">
+  <div class="wrap cta__inner">
+    <span class="eyebrow" data-reveal>{variant === 'crm' ? 'Free forever' : 'Free audit'}</span>
+    <h2 class="h1" data-reveal style="--d:60ms">{title[0]}<br /><span class="hl">{title[1]}</span></h2>
+    <p class="lead" data-reveal style="--d:120ms">{lead}</p>
+    <div class="btn-row" data-reveal style="--d:180ms">
+      {variant !== 'crm' && <a href="/audit" class="btn btn--primary btn--lg">Book a free audit <span class="arr">→</span></a>}
+      {variant === 'crm' && <a href={links.crmSignup} class="btn btn--primary btn--lg" rel="noopener">Start free <span class="arr">→</span></a>}
+      {variant === 'both' && <a href="/crm" class="btn btn--ghost btn--lg">Or start the free CRM</a>}
+      {variant === 'audit' && <a href="/work" class="btn btn--ghost btn--lg">See our work</a>}
+      {variant === 'crm' && <a href="/audit" class="btn btn--ghost btn--lg">Need it custom? Book an audit</a>}
+    </div>
+    <div class="reassure" data-reveal style="--d:220ms">
+      {variant === 'crm'
+        ? <><span>No credit card</span><span>No trial that expires</span><span>Your data stays yours</span></>
+        : <><span>30 minutes</span><span>No commitment</span><span>You keep the roadmap</span></>}
+    </div>
+  </div>
+</section>

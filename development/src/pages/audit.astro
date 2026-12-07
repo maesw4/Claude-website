@@ -1,0 +1,100 @@
+---
+import Base from '../layouts/Base.astro';
+import FAQ from '../components/FAQ.astro';
+import { links } from '../data/site.js';
+import { GOALS as goals, SIZES as sizes } from '../lib/audit.js';
+const faq = [
+  ['Is the audit really free?', 'Yes. Thirty minutes, no commitment, and you keep the written roadmap whether or not you work with us.'],
+  ['What happens after I submit?', 'We reply within one working day with two or three time slots. Or skip the wait and book directly in the calendar.'],
+  ['Do I need to prepare anything?', 'No. If you have a rough idea of where time goes each week, that helps, but we’ll ask the right questions.'],
+  ['Just want the free CRM?', 'No audit needed. Sign up and start right away.'],
+];
+---
+<Base title="Book a free audit" description="Book a free 30-minute automation audit with AutoFlow Studio. Get a written roadmap of what to automate first, what it saves and what it costs.">
+  <section class="phero audit-hero glow">
+    <div class="wrap audit">
+      <div class="audit__intro">
+        <div class="fig" data-reveal><b>FIG. 00</b> Free audit</div>
+        <h1 class="h2" style="margin-top:32px" data-reveal>Show us the<br />busywork. <span class="hl">We’ll show you the system.</span></h1>
+        <p class="lead" style="margin-top:28px; --d:80ms" data-reveal>Thirty minutes with the engineers who’d build it. You leave with a written roadmap: what to automate first, what it saves and what it costs.</p>
+
+        <ol class="audit__get" data-reveal style="--d:140ms">
+          <li><span class="mono">01</span><div><b>A map of where hours go</b><small>We walk through your week, tool by tool.</small></div></li>
+          <li><span class="mono">02</span><div><b>Your top 3 automation wins</b><small>Ranked by hours saved per euro spent.</small></div></li>
+          <li><span class="mono">03</span><div><b>A fixed quote, if you want one</b><small>No obligation. The roadmap is yours either way.</small></div></li>
+        </ol>
+
+        <div class="audit__alt" data-reveal style="--d:200ms">
+          <span class="mono small">Prefer to pick a time right away?</span>
+          <a href={links.booking} class="link-arrow" target="_blank" rel="noopener">Open the booking calendar <span class="arr">↗</span></a>
+        </div>
+      </div>
+
+      <div class="audit__formwrap" data-reveal style="--d:120ms">
+        <form class="aform" data-audit data-booking={links.booking} novalidate>
+          <div class="aform__top">
+            <span class="mono" data-alabel>Step 1 of 3</span>
+            <div class="aform__bar"><i data-abar></i></div>
+          </div>
+
+          <fieldset data-astep>
+            <legend><span class="aform__q">What do you want gone?</span><span class="small">Pick everything that applies.</span></legend>
+            <div class="opts">
+              {goals.map((g) => (
+                <label class="opt"><input type="checkbox" name="goal" value={g} /><span>{g}</span></label>
+              ))}
+            </div>
+            <p class="aform__err" data-aerr hidden role="alert"></p>
+            <div class="aform__nav"><span></span><button type="button" class="btn btn--primary" data-anext>Continue <span class="arr">→</span></button></div>
+          </fieldset>
+
+          <fieldset data-astep hidden>
+            <legend><span class="aform__q">How big is your team?</span><span class="small">So we bring the right examples.</span></legend>
+            <div class="opts opts--row">
+              {sizes.map((s) => (
+                <label class="opt opt--radio"><input type="radio" name="size" value={s} /><span>{s}</span></label>
+              ))}
+            </div>
+            <label class="field">
+              <span>Anything we should know? <em>(optional)</em></span>
+              <textarea name="details" rows="4" placeholder="e.g. We copy every web-form lead into our CRM by hand, about 40 a week."></textarea>
+            </label>
+            <p class="aform__err" data-aerr hidden role="alert"></p>
+            <div class="aform__nav"><button type="button" class="btn btn--ghost" data-aback>← Back</button><button type="button" class="btn btn--primary" data-anext>Continue <span class="arr">→</span></button></div>
+          </fieldset>
+
+          <fieldset data-astep hidden>
+            <legend><span class="aform__q">Where can we reach you?</span><span class="small">One working day reply. No newsletter, no spam.</span></legend>
+            <div class="fields">
+              <label class="field"><span>Name</span><input name="name" type="text" autocomplete="name" required /></label>
+              <label class="field"><span>Work email</span><input name="email" type="email" autocomplete="email" required /></label>
+              <label class="field"><span>Company <em>(optional)</em></span><input name="company" type="text" autocomplete="organization" /></label>
+              <label class="field"><span>Phone <em>(optional)</em></span><input name="phone" type="tel" autocomplete="tel" /></label>
+            </div>
+            <label class="aform__hp" aria-hidden="true">Website<input name="website" type="text" tabindex="-1" autocomplete="off" /></label>
+            <p class="aform__err" data-aerr hidden role="alert"></p>
+            <div class="aform__nav"><button type="button" class="btn btn--ghost" data-aback>← Back</button><button type="submit" class="btn btn--primary" data-asubmit>Request my audit <span class="arr">→</span></button></div>
+          </fieldset>
+        </form>
+
+        <div class="aform aform--done" data-adone hidden role="status">
+          <span class="aform__check" aria-hidden="true">✓</span>
+          <h2 class="h3">Thanks, <span data-aname>there</span>.</h2>
+          <p class="body">We’ll look at <b data-agoals>your workflows</b> and reply within one working day with a few time slots.</p>
+          <a href={links.booking} class="btn btn--primary" target="_blank" rel="noopener">Or book a slot now <span class="arr">↗</span></a>
+          <a href="/crm" class="link-arrow">Meanwhile, try the free CRM <span class="arr">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <div class="fig" data-reveal><b>FAQ</b> The audit</div>
+        <h2 class="h2" style="margin-top:28px" data-reveal>Before<br />you book.</h2>
+      </div>
+      <div data-reveal style="--d:80ms"><FAQ items={faq} /></div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found">
+  <section class="phero nf">
+    <div class="wrap">
+      <div class="fig"><b>ERR 404</b> Route not found</div>
+      <h1 class="display" style="margin-top:32px">This page<br /><span class="hl">didn’t flow.</span></h1>
+      <pre class="term nf__term"><span class="c"># request log</span>
+<span class="k">▸</span> GET <span class="w" id="nf-path">/unknown</span>
+<span class="k">▸</span> route lookup … <span class="w">no match</span>
+<span class="g">✓ suggested: return to a known route</span></pre>
+      <div class="btn-row" style="margin-top:32px">
+        <a href="/" class="btn btn--primary btn--lg">Back home <span class="arr">→</span></a>
+        <a href="/solutions" class="btn btn--ghost btn--lg">Solutions</a>
+        <a href="/crm" class="btn btn--ghost btn--lg">Free CRM</a>
+      </div>
+    </div>
+  </section>
+  <script is:inline>document.getElementById('nf-path').textContent = location.pathname;</script>
+</Base>

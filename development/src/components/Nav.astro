@@ -1,0 +1,73 @@
+---
+import Logo from './Logo.astro';
+import { solutions, categories } from '../data/solutions.js';
+import { links } from '../data/site.js';
+
+const { context = 'studio' } = Astro.props; // 'crm' | 'studio'
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const is = (p) => (p === '/' ? path === '/' : path === p || path.startsWith(p + '/'));
+const catName = Object.fromEntries(categories.map((c) => [c.id, c.name]));
+---
+<header class="nav" data-nav>
+  <div class="wrap nav__inner">
+    <a href="/" class="nav__brand" aria-label="AutoFlow Studio home"><Logo /></a>
+
+    <nav class="nav__links" aria-label="Main">
+      <a href="/crm" class:list={['nav__link', { 'is-active': is('/crm') }]}>
+        Free CRM
+      </a>
+      <div class="nav__item" data-mega>
+        <button class:list={['nav__link', { 'is-active': is('/solutions') }]} aria-expanded="false" aria-controls="mega-solutions" data-mega-btn>
+          Solutions
+          <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" /></svg>
+        </button>
+        <div class="mega" id="mega-solutions" data-mega-panel>
+          <div class="mega__grid">
+            {solutions.map((s) => (
+              <a href={`/solutions/${s.slug}`} class="mega__item">
+                <span class="mono mega__cat">{catName[s.category]}</span>
+                <span class="mega__name">{s.name}</span>
+                <span class="mega__desc">{s.short}</span>
+              </a>
+            ))}
+          </div>
+          <a href="/solutions" class="mega__foot">
+            <span><strong>All solutions</strong>. How we engineer business infrastructure</span>
+            <span class="arr">→</span>
+          </a>
+        </div>
+      </div>
+      <a href="/work" class:list={['nav__link', { 'is-active': is('/work') }]}>Work</a>
+      <a href="/pricing" class:list={['nav__link', { 'is-active': is('/pricing') }]}>Pricing</a>
+      <a href="/about" class:list={['nav__link', { 'is-active': is('/about') }]}>About</a>
+    </nav>
+
+    <div class="nav__actions">
+      <a href={links.crmLogin} class="nav__login" rel="noopener">Log in</a>
+      {context === 'crm'
+        ? <a href={links.crmSignup} class="btn btn--primary btn--sm" rel="noopener">Start free <span class="arr">→</span></a>
+        : <a href="/audit" class="btn btn--primary btn--sm">Book a free audit <span class="arr">→</span></a>}
+      <button class="nav__burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-burger>
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mnav" id="mobile-menu" data-mnav hidden>
+    <div class="wrap mnav__inner">
+      <a href="/crm" class="mnav__big">Free CRM</a>
+      <a href="/solutions" class="mnav__big">Solutions</a>
+      <ul class="mnav__sub">
+        {solutions.map((s) => <li><a href={`/solutions/${s.slug}`}>{s.name}</a></li>)}
+      </ul>
+      <a href="/work" class="mnav__big">Work</a>
+      <a href="/pricing" class="mnav__big">Pricing</a>
+      <a href="/about" class="mnav__big">About</a>
+      <div class="mnav__cta">
+        <a href="/audit" class="btn btn--primary btn--lg">Book a free audit <span class="arr">→</span></a>
+        <a href={links.crmSignup} class="btn btn--ghost btn--lg" rel="noopener">Start the free CRM</a>
+        <a href={links.crmLogin} class="small" rel="noopener">Already have an account? Log in</a>
+      </div>
+    </div>
+  </div>
+</header>

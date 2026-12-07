@@ -1,0 +1,46 @@
+---
+import '@fontsource/bebas-neue/400.css';
+import '@fontsource-variable/inter';
+import '../styles/base.css';
+import '../styles/chrome.css';
+import '../styles/components.css';
+import '../styles/app.css';
+import '../styles/pages.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+const {
+  title = 'AutoFlow Studio: Your business deserves better software',
+  description = 'A free CRM for every business, and a studio that engineers the custom systems you can’t buy off the shelf.',
+  context = 'studio',
+} = Astro.props;
+const fullTitle = title.includes('AutoFlow') ? title : `${title} · AutoFlow Studio`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#000000" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <script is:inline>document.documentElement.classList.replace('no-js', 'js');</script>
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <Nav context={context} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import '../scripts/site.js';
+    </script>
+  </body>
+</html>

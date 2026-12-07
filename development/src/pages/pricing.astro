@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import FAQ from '../components/FAQ.astro';
+import CTA from '../components/CTA.astro';
+import { links } from '../data/site.js';
+
+const faq = [
+  ['Why don’t you publish prices for custom work?', 'Because a fair price depends on scope. A focused automation and a full client portal are different projects. After the free audit you get a fixed quote, in writing, before any production work starts.'],
+  ['What does a typical project cost and take?', 'Focused automations usually go live in 3–5 days; complex custom systems in 2–4 weeks. The audit tells you exactly where your project sits, along with the expected payback.'],
+  ['Do we pay for Zapier, Make or other platforms?', 'Usually not. We write code that runs on infrastructure you own, so you avoid per-task bills. Hosting and AI model usage are billed at cost, and we show you the numbers up front.'],
+  ['Is there a paid version of the CRM?', 'Not today. The CRM is free. When you need more than it does, the studio extends it for you, as a custom project.'],
+  ['What’s in a care plan?', 'Monitoring, fixes, small improvements and a direct line to the engineers who built your system, for a fixed monthly fee agreed per project.'],
+];
+---
+<Base title="Pricing" description="The AutoFlow CRM is free. Custom systems are quoted at a fixed price after a free audit. Here’s exactly how it works.">
+  <PageHero
+    fig={['FIG. 00', 'Pricing']}
+    title={['Free where it can be.', 'Fixed where it can’t.']}
+    lead="No per-seat tax, no hourly surprises. The CRM costs nothing, and custom work is quoted at a fixed price before we start."
+  />
+
+  <section class="section section--flush-top">
+    <div class="wrap">
+      <div class="plans">
+        <div class="plan plan--free" data-reveal>
+          <div class="plan__top"><span class="tag tag--lilac">Product</span><span class="mono small">For every business</span></div>
+          <h2 class="plan__name">AutoFlow CRM</h2>
+          <div class="plan__price"><b>€0</b><span>forever<br />whole team</span></div>
+          <p class="body">Proper software from day one. Contacts, deals, pipeline, tasks and your business overview.</p>
+          <ul class="checks">
+            <li><span>Contacts, companies & deals</span></li>
+            <li><span>Visual sales pipeline</span></li>
+            <li><span>Tasks, reminders & follow-ups</span></li>
+            <li><span>Business overview dashboard</span></li>
+            <li><span>Team workspace</span></li>
+            <li><span>Import & export anytime</span></li>
+          </ul>
+          <div class="plan__cta">
+            <a href={links.crmSignup} class="btn btn--primary btn--lg" rel="noopener">Start free <span class="arr">→</span></a>
+            <div class="reassure"><span>No credit card</span><span>No expiry</span></div>
+          </div>
+        </div>
+
+        <div class="plan" data-reveal style="--d:80ms">
+          <div class="plan__top"><span class="tag">Studio</span><span class="mono small">For specific problems</span></div>
+          <h2 class="plan__name">Custom systems</h2>
+          <div class="plan__price"><b>Fixed</b><span>quote after<br />free audit</span></div>
+          <p class="body">AI agents, automations, integrations and custom software, engineered around your process.</p>
+          <ol class="engage">
+            <li><span class="mono">01 · Free</span><b>Audit</b><small>30 min call + written roadmap of what to automate first.</small></li>
+            <li><span class="mono">02 · Fixed price</span><b>Build</b><small>Prototype, build, deploy. Typically 3 days to 4 weeks.</small></li>
+            <li><span class="mono">03 · Monthly, optional</span><b>Care</b><small>Monitoring, fixes and improvements by the people who built it.</small></li>
+          </ol>
+          <div class="plan__cta">
+            <a href="/audit" class="btn btn--white btn--lg">Book a free audit <span class="arr">→</span></a>
+            <div class="reassure"><span>You own the code</span><span>No lock-in</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section paper">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div>
+          <div class="fig" data-reveal><b>FIG. 01</b> Compare</div>
+          <h2 class="h2" data-reveal>The real cost of<br />“cheap” software.</h2>
+        </div>
+        <p class="lead" data-reveal style="--d:80ms">Per-seat CRMs and per-task automation platforms look cheap at the start. Here’s how the models compare as you grow.</p>
+      </div>
+      <div class="tbl-wrap compare" data-reveal>
+        <table class="ctbl">
+          <thead><tr><th></th><th>Typical SaaS CRM</th><th>No-code automation</th><th class="is-us">AutoFlow</th></tr></thead>
+          <tbody>
+            <tr><th>Entry price</th><td>Trial, then per seat</td><td>Free tier, then per task</td><td class="is-us">CRM free forever</td></tr>
+            <tr><th>Cost as you grow</th><td>Rises with every hire</td><td>Rises with every run</td><td class="is-us">Hosting at cost</td></tr>
+            <tr><th>Fits your process</th><td>You adapt to it</td><td>Within platform limits</td><td class="is-us">Built around it</td></tr>
+            <tr><th>Who owns it</th><td>The vendor</td><td>The vendor</td><td class="is-us">You: code, data, repo</td></tr>
+            <tr><th>When it breaks</th><td>Support ticket</td><td>Often silently</td><td class="is-us">Monitored and alerted</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <div class="fig" data-reveal><b>FIG. 02</b> Questions</div>
+        <h2 class="h2" style="margin-top:28px" data-reveal>Money<br />questions.</h2>
+      </div>
+      <div data-reveal style="--d:80ms"><FAQ items={faq} /></div>
+    </div>
+  </section>
+
+  <CTA variant="both" />
+</Base>

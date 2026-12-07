@@ -1,0 +1,183 @@
+---
+// Interactive CRM product mock. Built in HTML so it reads as real software.
+// Tabs switch views; pipeline cards are draggable; contacts are filterable; tasks toggle.
+import { team, stages, deals, contacts, tasks, activity, revenue, eur } from '../data/crm-demo.js';
+
+const { tab = 'overview', id = 'app', tabs = ['overview', 'pipeline', 'contacts', 'tasks'], label = 'AutoFlow CRM product preview' } = Astro.props;
+
+const icons = {
+  overview: 'M3 3h7v7H3zM14 3h7v4h-7zM14 11h7v10h-7zM3 14h7v7H3z',
+  pipeline: 'M3 4h4v16H3zM10 4h4v11h-4zM17 4h4v7h-4z',
+  contacts: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
+  tasks: 'M4 6l2 2 4-4M4 14l2 2 4-4M13 6h8M13 14h8M13 20h8',
+};
+const labels = { overview: 'Overview', pipeline: 'Pipeline', contacts: 'Contacts', tasks: 'Tasks' };
+const counts = { overview: '', pipeline: deals.filter((d) => d.stage !== 'Won').length, contacts: contacts.length, tasks: tasks.filter((t) => !t.done).length };
+
+const openValue = deals.filter((d) => d.stage !== 'Won').reduce((a, d) => a + d.value, 0);
+const wonValue = deals.filter((d) => d.stage === 'Won').reduce((a, d) => a + d.value, 0);
+
+// Chart geometry
+const W = 560, H = 150, pad = 6;
+const max = Math.max(...revenue) * 1.15;
+const pts = revenue.map((v, i) => [pad + (i * (W - pad * 2)) / (revenue.length - 1), H - (v / max) * H]);
+const line = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+const area = `${line} L ${W - pad} ${H} L ${pad} ${H} Z`;
+const last = pts[pts.length - 1];
+
+const av = (k) => `--h:${team[k].hue}`;
+---
+<div class="appw" data-app id={id} role="region" aria-label={label}>
+  <div class="appw__bar">
+    <span class="appw__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="appw__url"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v7h-9z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>crm.autoflowstudio.net<span>/vermeer-co</span></span>
+    <span class="appw__team" aria-hidden="true">
+      {Object.keys(team).map((k) => <span class="av" style={av(k)}>{k}</span>)}
+    </span>
+  </div>
+
+  <div class="appw__body">
+    <aside class="appw__side">
+      <div class="appw__ws">
+        <span class="appw__wsmark">V</span>
+        <span><b>Vermeer &amp; Co.</b><small>Free workspace</small></span>
+      </div>
+      <div class="appw__tabs" role="tablist" aria-label="CRM views">
+        {tabs.map((t) => (
+          <button role="tab" class="appw__tab" aria-selected={t === tab ? 'true' : 'false'} aria-controls={`${id}-${t}`} data-tab={t} tabindex={t === tab ? 0 : -1}>
+            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d={icons[t]} fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg>
+            <span>{labels[t]}</span>
+            {counts[t] !== '' && <em>{counts[t]}</em>}
+          </button>
+        ))}
+      </div>
+      <div class="appw__sidefoot">
+        <span class="mono">Automations</span>
+        <div class="appw__auto"><span class="dot"></span>Follow-up reminders</div>
+        <div class="appw__auto"><span class="dot"></span>Web form → Lead</div>
+      </div>
+    </aside>
+
+    <div class="appw__main">
+      {/* ---------------- Overview ---------------- */}
+      <section class="appw__panel" role="tabpanel" id={`${id}-overview`} data-panel="overview" hidden={tab !== 'overview'}>
+        <header class="appw__head">
+          <div><h3>Good morning, Lotte</h3><p>Monday 7 December · 3 follow-ups due today</p></div>
+          <button class="appw__btn" type="button" tabindex="-1">+ New deal</button>
+        </header>
+        <div class="kpis">
+          <div class="kpi"><span>Open pipeline</span><b data-kpi="open">{eur(openValue)}</b><em class="up">▲ 12%</em></div>
+          <div class="kpi"><span>Won this month</span><b data-kpi="won">{eur(wonValue)}</b><em class="up">▲ 8%</em></div>
+          <div class="kpi"><span>Win rate</span><b>34%</b><em class="up">▲ 3 pts</em></div>
+          <div class="kpi"><span>Open tasks</span><b data-kpi="tasks">{counts.tasks}</b><em>2 overdue</em></div>
+        </div>
+        <div class="ov-grid">
+          <div class="card chart">
+            <div class="card__h"><span>Revenue · last 12 weeks</span><b>€42.0K <em class="up">this week</em></b></div>
+            <svg viewBox={`0 0 ${W} ${H + 4}`} preserveAspectRatio="none" class="chart__svg" aria-hidden="true">
+              <defs>
+                <linearGradient id={`${id}-g`} x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0" stop-color="#D5C3F3" stop-opacity=".35" />
+                  <stop offset="1" stop-color="#D5C3F3" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              {[0.25, 0.5, 0.75].map((f) => <line x1="0" x2={W} y1={H * f} y2={H * f} class="chart__grid" />)}
+              <path d={area} fill={`url(#${id}-g)`} />
+              <path d={line} class="chart__line" pathLength="1" />
+              <circle cx={last[0]} cy={last[1]} r="4" class="chart__pt" />
+            </svg>
+            <div class="chart__x mono"><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
+          </div>
+          <div class="card">
+            <div class="card__h"><span>Activity</span></div>
+            <ul class="feed">
+              {activity.map((a) => (
+                <li><span class="av av--sm" style={av(a.who)}>{a.who}</span><p set:html={`${team[a.who].name.split(' ')[0]} ${a.text}`} /><time>{a.when}</time></li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------------- Pipeline ---------------- */}
+      <section class="appw__panel" role="tabpanel" id={`${id}-pipeline`} data-panel="pipeline" hidden={tab !== 'pipeline'}>
+        <header class="appw__head">
+          <div><h3>Sales pipeline</h3><p>Drag a deal to move it between stages</p></div>
+          <span class="appw__total">Open <b data-kpi="open">{eur(openValue)}</b></span>
+        </header>
+        <div class="kanban" data-kanban>
+          {stages.map((s) => {
+            const list = deals.filter((d) => d.stage === s);
+            return (
+              <div class="kcol" data-stage={s}>
+                <div class="kcol__h"><span class:list={['kdot', `kdot--${s.toLowerCase()}`]}></span>{s}<em data-count>{list.length}</em><b data-sum>{eur(list.reduce((a, d) => a + d.value, 0))}</b></div>
+                <div class="kcol__list" data-drop>
+                  {list.map((d) => (
+                    <article class="kcard" draggable="true" data-deal data-value={d.value} tabindex="0" aria-label={`${d.name}, ${d.company}, ${eur(d.value)}. Press right arrow to advance stage.`}>
+                      <div class="kcard__top"><span>{d.company}</span>{d.hot && <i class="hot" title="Hot">●</i>}</div>
+                      <h4>{d.name}</h4>
+                      <div class="kcard__foot"><b>{eur(d.value)}</b><span class:list={['due', { 'due--now': d.due === 'Today' }]}>{d.due}</span><span class="av av--xs" style={av(d.owner)}>{d.owner}</span></div>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* ---------------- Contacts ---------------- */}
+      <section class="appw__panel" role="tabpanel" id={`${id}-contacts`} data-panel="contacts" hidden={tab !== 'contacts'}>
+        <header class="appw__head">
+          <div><h3>Contacts</h3><p><span data-ccount>{contacts.length}</span> people · 8 companies</p></div>
+          <label class="search"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5"/></svg><input type="search" placeholder="Search contacts…" data-csearch aria-label="Search contacts" /></label>
+        </header>
+        <div class="chips" role="group" aria-label="Filter">
+          <button class="chip is-on" data-cfilter="all" type="button">All</button>
+          <button class="chip" data-cfilter="Customer" type="button">Customers</button>
+          <button class="chip" data-cfilter="Lead" type="button">Leads</button>
+        </div>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>Name</th><th>Company</th><th>Status</th><th class="r">Value</th><th>Last contact</th><th>Owner</th></tr></thead>
+            <tbody>
+              {contacts.map((c) => (
+                <tr data-contact data-status={c.status} data-q={`${c.name} ${c.company} ${c.email}`.toLowerCase()}>
+                  <td><div class="who"><span class="av av--sm av--plain">{c.name.split(' ').map((p) => p[0]).join('').slice(0, 2)}</span><div><b>{c.name}</b><small>{c.email}</small></div></div></td>
+                  <td>{c.company}</td>
+                  <td><span class:list={['st', c.status === 'Customer' ? 'st--c' : 'st--l']}>{c.status}</span></td>
+                  <td class="r num">{eur(c.value)}</td>
+                  <td class="muted">{c.last}</td>
+                  <td><span class="av av--xs" style={av(c.owner)}>{c.owner}</span></td>
+                </tr>
+              ))}
+              <tr class="tbl__empty" data-cempty hidden><td colspan="6">No contacts match that search.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* ---------------- Tasks ---------------- */}
+      <section class="appw__panel" role="tabpanel" id={`${id}-tasks`} data-panel="tasks" hidden={tab !== 'tasks'}>
+        <header class="appw__head">
+          <div><h3>Tasks &amp; follow-ups</h3><p><span data-tdone>{tasks.filter((t) => t.done).length}</span> of {tasks.length} done this week</p></div>
+          <div class="prog" aria-hidden="true"><i data-tbar style={`width:${(tasks.filter((t) => t.done).length / tasks.length) * 100}%`}></i></div>
+        </header>
+        <ul class="tasks">
+          {tasks.map((t) => (
+            <li class:list={['task', { 'is-done': t.done }]}>
+              <label>
+                <input type="checkbox" checked={t.done} data-task />
+                <span class="task__box" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.2 5 8.5l4.5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>
+                <span class="task__t">{t.title}</span>
+              </label>
+              <span class="tag task__tag">{t.tag}</span>
+              <span class:list={['due', { 'due--now': t.due === 'Today' && !t.done }]}>{t.due}</span>
+              <span class="av av--xs" style={av(t.who)}>{t.who}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  </div>
+</div>

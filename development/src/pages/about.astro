@@ -1,0 +1,88 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CTA from '../components/CTA.astro';
+
+const shipped = [
+  ['Dec 2026', 'Free CRM: team workspaces and business overview'],
+  ['Nov 2026', 'AI support agent, WhatsApp + web, consumer brand'],
+  ['Oct 2026', 'Real-time CRM with AI lead scoring, logistics'],
+  ['Sep 2026', 'Lead engine with nightly enrichment, consulting'],
+  ['Aug 2026', 'Photo-enhancement tool, Homemade'],
+];
+---
+<Base title="About" description="AutoFlow Studio is a software company: a free CRM for every business, and a studio that engineers custom systems. Why we exist and how we work.">
+  <PageHero
+    fig={['FIG. 00', 'About']}
+    title={['We build the software', 'businesses run on.']}
+    lead="AutoFlow Studio is a small team of engineers in the Netherlands. We make a free CRM so every business can start with proper software, and we build the custom systems that take over when a product can’t."
+  />
+
+  <section class="section section--flush-top">
+    <div class="wrap">
+      <div class="manifest" data-reveal>
+        <p>Most businesses don’t have a technology problem. They have a <span class="hl">busywork</span> problem: talented people copying data between tools, chasing leads in spreadsheets and rebuilding the same report every Monday.</p>
+        <p>We started AutoFlow to fix that, one system at a time, for real businesses with real deadlines. Not with templates or no-code glue, but with software engineered for the way each business actually works.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div>
+          <div class="fig" data-reveal><b>FIG. 01</b> Why two products</div>
+          <h2 class="h2" data-reveal>A floor<br />and a ceiling.</h2>
+        </div>
+        <p class="lead" data-reveal style="--d:80ms">We think every business deserves better software, so we built for both ends.</p>
+      </div>
+      <div class="fc">
+        <div class="fc__item" data-reveal>
+          <span class="mono">The floor</span>
+          <h3>A free CRM for everyone</h3>
+          <p>No business should run its customers out of a spreadsheet because software is priced per seat. So the basics are free: contacts, deals, pipeline and follow-ups.</p>
+          <a href="/crm" class="link-arrow">The free CRM <span class="arr">→</span></a>
+        </div>
+        <div class="fc__item" data-reveal style="--d:80ms">
+          <span class="mono">The ceiling</span>
+          <h3>Custom systems for the rest</h3>
+          <p>When your process is your edge, you shouldn’t have to bend it around someone else’s product. We engineer the agents, automations and software that fit.</p>
+          <a href="/solutions" class="link-arrow">Our solutions <span class="arr">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section paper">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="fig" data-reveal><b>FIG. 02</b> How we work</div>
+        <h2 class="h2" data-reveal>Four commitments.</h2>
+      </div>
+      <div class="principles">
+        <div class="principle" data-reveal><span class="principle__n">01</span><div><h3>You talk to the builders</h3><p>No account managers, no hand-offs. The people in your audit are the people writing your code.</p></div></div>
+        <div class="principle" data-reveal style="--d:80ms"><span class="principle__n">02</span><div><h3>Plain language</h3><p>You’ll always know what we’re building, why, and what it will save, explained in normal words.</p></div></div>
+        <div class="principle" data-reveal><span class="principle__n">03</span><div><h3>Ship early, ship often</h3><p>A working version fast, then weekly improvements. Most systems are live in days or weeks, not quarters.</p></div></div>
+        <div class="principle" data-reveal style="--d:80ms"><span class="principle__n">04</span><div><h3>Go-live is the start</h3><p>We monitor, fix and keep improving what we build. Software that works in the background needs someone watching it.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap duo">
+      <div>
+        <div class="fig" data-reveal><b>FIG. 03</b> The studio</div>
+        <h2 class="h2" style="margin-top:28px" data-reveal>Small team.<br /><span class="hl">Senior hands.</span></h2>
+        <p class="lead" style="margin-top:24px" data-reveal>We stay deliberately small, so every project gets senior engineers, and we take on a limited number of builds each month to keep it that way.</p>
+      </div>
+      <div class="shipped" data-reveal style="--d:100ms">
+        <div class="shipped__head"><span class="mono">Recently shipped</span><span class="dot"></span></div>
+        <ol>
+          {shipped.map(([d, t]) => <li><time class="mono">{d}</time><span>{t}</span></li>)}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <CTA title={['Meet the people', 'behind the systems.']} lead="The free audit is a 30-minute conversation with the engineers who’d build your system. No sales team in between." />
+</Base>

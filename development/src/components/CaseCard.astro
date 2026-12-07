@@ -1,0 +1,23 @@
+---
+const { c, index = 0, big = false, onSolution = false } = Astro.props;
+const href = onSolution ? `/work#${c.id}` : `/solutions/${c.solution}`;
+const label = onSolution ? 'More case studies' : 'The solution';
+---
+<article class:list={['case', { 'case--big': big }]} data-reveal style={`--d:${(index % 2) * 80}ms`} id={c.id}>
+  <div class="case__head">
+    <span class="mono case__fig">Case {String(index + 1).padStart(2, '0')}</span>
+    <span class="mono case__sector">{c.sector}</span>
+  </div>
+  <h3 class="case__title">{c.title}</h3>
+  <p class="case__client">{c.client}</p>
+  {big && <p class="case__sum">{c.summary}</p>}
+  <div class="case__metrics">
+    {c.metrics.map((m) => (
+      <div><b>{m.value}</b><span>{m.label}</span></div>
+    ))}
+  </div>
+  <div class="case__foot">
+    <div class="case__built">{c.built.map((b) => <span class="tag">{b}</span>)}</div>
+    <a href={href} class="link-arrow">{label} <span class="arr">→</span></a>
+  </div>
+</article>

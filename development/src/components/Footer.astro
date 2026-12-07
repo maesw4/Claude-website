@@ -1,0 +1,51 @@
+---
+import Logo from './Logo.astro';
+import { solutions } from '../data/solutions.js';
+import { links } from '../data/site.js';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <Logo />
+        <p class="footer__line">Your business deserves better software.</p>
+        <div class="footer__status mono"><span class="dot"></span> All systems flowing</div>
+      </div>
+      <nav class="footer__cols" aria-label="Footer">
+        <div>
+          <h4 class="mono">Product</h4>
+          <ul>
+            <li><a href="/crm">Free CRM</a></li>
+            <li><a href="/pricing">Pricing</a></li>
+            <li><a href={links.crmLogin} rel="noopener">Log in</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="mono">Solutions</h4>
+          <ul>
+            {solutions.map((s) => <li><a href={`/solutions/${s.slug}`}>{s.name}</a></li>)}
+          </ul>
+        </div>
+        <div>
+          <h4 class="mono">Company</h4>
+          <ul>
+            <li><a href="/work">Work</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/audit">Free audit</a></li>
+            <li><a href={links.instagram} rel="noopener" target="_blank">Instagram</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="footer__word" aria-hidden="true">AUTOFLOW</div>
+    <div class="footer__bottom">
+      <span>© {year} AutoFlow Studio · Netherlands</span>
+      <span class="footer__legal">
+        <a href={links.privacy} rel="noopener">Privacy</a>
+        <a href={links.cookies} rel="noopener">Cookies</a>
+        <span class="mono">EN / NL</span>
+      </span>
+    </div>
+  </div>
+</footer>

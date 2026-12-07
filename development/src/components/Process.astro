@@ -1,0 +1,14 @@
+---
+import { process } from '../data/site.js';
+---
+<ol class="process" data-process>
+  {process.map((p, i) => (
+    <li class="process__step" data-reveal style={`--d:${i * 90}ms`}>
+      <div class="process__num mono">{String(i + 1).padStart(2, '0')}</div>
+      <div class="process__rail" aria-hidden="true"><i></i></div>
+      <h3 class="process__key">{p.key}</h3>
+      <p class="process__body">{p.body}</p>
+      <span class="process__out mono">→ {p.out}</span>
+    </li>
+  ))}
+</ol>
