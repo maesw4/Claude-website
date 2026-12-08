@@ -9,6 +9,10 @@ import Metrics from '../components/Metrics.astro';
 import CTA from '../components/CTA.astro';
 import { solutions, categories } from '../data/solutions.js';
 import { links } from '../data/site.js';
+import Film from '../components/Film.astro';
+import ClientStory from '../components/ClientStory.astro';
+import Team from '../components/Team.astro';
+import { videos, people } from '../data/videos.js';
 
 const cat = Object.fromEntries(categories.map((c) => [c.id, c.name]));
 const s = Object.fromEntries(solutions.map((x) => [x.slug, x]));
@@ -18,12 +22,12 @@ const s = Object.fromEntries(solutions.map((x) => [x.slug, x]));
   <section class="hero">
     <div class="hero__grid-bg" aria-hidden="true"></div>
     <div class="wrap">
-      <div class="hero__top">
-        <span class="eyebrow" data-reveal>Free CRM · Custom systems · One team</span>
-        <h1 class="display hero__title" data-reveal style="--d:60ms">
-          Your business<br />deserves <span class="hl">better<br class="br-m" /> software.</span>
-        </h1>
-        <div class="hero__row">
+      <div class="hero__split">
+        <div class="hero__copy">
+          <span class="eyebrow" data-reveal>Free CRM · Custom systems · One team</span>
+          <h1 class="display hero__title hero__title--split" data-reveal style="--d:60ms">
+            Your business<br />deserves <span class="hl">better software.</span>
+          </h1>
           <p class="lead hero__lead" data-reveal style="--d:120ms">
             Start today on <strong>our CRM, free and with no expiry</strong>. When you need something no product sells,
             we engineer it: <strong>AI agents, automations and custom software</strong> that run quietly in the background.
@@ -36,7 +40,30 @@ const s = Object.fromEntries(solutions.map((x) => [x.slug, x]));
             <div class="reassure"><span>No credit card</span><span>Custom builds live in weeks</span></div>
           </div>
         </div>
+
+        <div class="hero__media" data-reveal style="--d:140ms">
+          <Film id="manual" variant="hero" caption={false} eager />
+          <button
+            type="button"
+            class="qcard"
+            data-film={videos.client.src}
+            data-film-poster={videos.client.poster}
+            data-film-title={videos.client.title}
+            aria-label={`Play client story: ${people.khalan.name}, ${people.khalan.company} (${videos.client.duration})`}
+          >
+            <span class="qcard__q">{people.khalan.quote}</span>
+            <img class="avatar" src={people.khalan.photo} alt="" width="44" height="44" />
+            <span class="qcard__who">
+              <span>
+                <b>{people.khalan.name}</b>
+                <small>{people.khalan.role}, {people.khalan.company}</small>
+                <span class="qcard__watch mono">▶ Watch his story · {videos.client.duration}</span>
+              </span>
+            </span>
+          </button>
+        </div>
       </div>
+
       <div class="hero__shot" data-reveal style="--d:260ms">
         <AppWindow id="hero-app" tab="overview" />
         <div class="hero__caption" aria-hidden="true">Live preview, <b>click around</b>: drag deals, tick tasks, search contacts</div>
@@ -45,6 +72,8 @@ const s = Object.fromEntries(solutions.map((x) => [x.slug, x]));
   </section>
 
   <StackStrip />
+
+  <ClientStory />
 
   {/* ============ TWO DOORS ============ */}
   <section class="section">
@@ -316,6 +345,8 @@ const s = Object.fromEntries(solutions.map((x) => [x.slug, x]));
       </div>
     </div>
   </section>
+
+  <Team />
 
   <CTA variant="both" />
 </Base>

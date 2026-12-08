@@ -3,6 +3,8 @@ import Base from '../layouts/Base.astro';
 import FAQ from '../components/FAQ.astro';
 import { links } from '../data/site.js';
 import { GOALS as goals, SIZES as sizes } from '../lib/audit.js';
+import { people } from '../data/videos.js';
+const f = people.founder;
 const faq = [
   ['Is the audit really free?', 'Yes. Thirty minutes, no commitment, and you keep the written roadmap whether or not you work with us.'],
   ['What happens after I submit?', 'We reply within one working day with two or three time slots. Or skip the wait and book directly in the calendar.'],
@@ -23,6 +25,14 @@ const faq = [
           <li><span class="mono">02</span><div><b>Your top 3 automation wins</b><small>Ranked by hours saved per euro spent.</small></div></li>
           <li><span class="mono">03</span><div><b>A fixed quote, if you want one</b><small>No obligation. The roadmap is yours either way.</small></div></li>
         </ol>
+
+        <div class="talkto" data-reveal style="--d:180ms">
+          <img class="avatar avatar--lg" src={f.photo} alt={f.name || 'Founder of AutoFlow Studio'} width="64" height="64" />
+          <div>
+            <b>You’ll talk to {f.name || 'our founder'}</b>
+            <small>{f.role}. The person in your audit is the person who builds your system.</small>
+          </div>
+        </div>
 
         <div class="audit__alt" data-reveal style="--d:200ms">
           <span class="mono small">Prefer to pick a time right away?</span>

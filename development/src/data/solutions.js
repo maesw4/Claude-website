@@ -171,6 +171,7 @@ export const solutions = [
   {
     slug: 'workflow-automation',
     name: 'Workflow Automation',
+    video: 'workflow',
     category: 'automation',
     short: 'The repetitive steps between your tools, gone.',
     headline: ['Less manual work.', 'Better systems.'],

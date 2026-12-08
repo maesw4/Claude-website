@@ -6,6 +6,8 @@ import CaseCard from '../../components/CaseCard.astro';
 import CTA from '../../components/CTA.astro';
 import { solutions, categories } from '../../data/solutions.js';
 import { caseById, cases } from '../../data/cases.js';
+import Film from '../../components/Film.astro';
+import { videos } from '../../data/videos.js';
 
 export function getStaticPaths() {
   return solutions.map((s) => ({ params: { slug: s.slug } }));
@@ -44,6 +46,19 @@ const related = [1, 2, 3].map((k) => solutions[(idx + k) % solutions.length]);
   </section>
 
   {/* Problem + run log */}
+  {s.video && (
+    <section class="section section--tight">
+      <div class="wrap people">
+        <div>
+          <div class="fig" data-reveal><b>ON CAMERA</b> {videos[s.video].kicker}</div>
+          <h2 class="h3" style="margin-top:28px" data-reveal>{videos[s.video].title}.</h2>
+          <p class="lead" style="margin-top:20px" data-reveal>A trigger, a few steps, done. Every time, without anyone touching it. Here’s how it works, in plain words.</p>
+        </div>
+        <Film id={s.video} caption={false} />
+      </div>
+    </section>
+  )}
+
   <section class="section">
     <div class="wrap">
       <div class="duo">

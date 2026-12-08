@@ -1,0 +1,39 @@
+---
+import Film from './Film.astro';
+import { people } from '../data/videos.js';
+import { caseById } from '../data/cases.js';
+
+const { linkCase = true } = Astro.props;
+const p = people.khalan;
+const c = caseById.homemade;
+---
+<section class="section" id="client-story">
+  <div class="wrap">
+    <div class="story">
+      <Film id="client" caption={false} />
+      <div>
+        <div class="fig" data-reveal><b>ON CAMERA</b> Client story</div>
+        <p class="story__quote" style="margin-top:28px" data-reveal>
+          “I would definitely <span class="hl">recommend</span>… check them out.”
+        </p>
+        <div class="story__person" data-reveal>
+          <img class="avatar avatar--lg" src={p.photo} alt={p.name} width="64" height="64" loading="lazy" />
+          <div><b>{p.name}</b><small>{p.role}, {p.company}</small></div>
+        </div>
+        <div class="story__built" data-reveal>
+          <span class="mono small" style="color:var(--text-3)">What we built</span>
+          {p.built.map((b) => <span class="tag">{b}</span>)}
+        </div>
+        <dl class="story__nums" data-reveal>
+          {c.metrics.map((m) => <div><dt>{m.value}</dt><dd>{m.label}</dd></div>)}
+        </dl>
+        {linkCase && (
+          <div class="story__links" data-reveal>
+            <a href="/work#homemade" class="link-arrow">Read the Homemade case <span class="arr">→</span></a>
+            <a href="/work" class="link-arrow">All work <span class="arr">→</span></a>
+          </div>
+        )}
+      </div>
+    </div>
+  </div>
+</section>

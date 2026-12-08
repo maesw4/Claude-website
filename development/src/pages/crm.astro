@@ -4,6 +4,7 @@ import AppWindow from '../components/AppWindow.astro';
 import FAQ from '../components/FAQ.astro';
 import CTA from '../components/CTA.astro';
 import { links } from '../data/site.js';
+import Film from '../components/Film.astro';
 
 const features = [
   { tab: 'overview', n: '01', title: 'Business overview', body: 'Pipeline value, revenue trend, win rate and what your team did today, on one screen every morning.' },
@@ -60,6 +61,21 @@ const faq = [
         </ul>
         <span class="replace__eq">= one workspace, €0</span>
       </div>
+    </div>
+  </section>
+
+  {/* ---------- Film ---------- */}
+  <section class="section section--tight">
+    <div class="wrap people">
+      <div>
+        <div class="fig" data-reveal><b>ON CAMERA</b> In 20 seconds</div>
+        <h2 class="h2" style="margin-top:28px" data-reveal>No CRM?<br /><span class="hl">What’s going on?</span></h2>
+        <p class="lead" style="margin-top:24px" data-reveal>Leads go unassigned, follow-ups slip and nobody knows which deal is closest to closing. Here’s the short version, from the team that built the CRM.</p>
+        <div class="btn-row" style="margin-top:28px" data-reveal>
+          <a href={links.crmSignup} class="btn btn--primary" rel="noopener">Start free <span class="arr">→</span></a>
+        </div>
+      </div>
+      <Film id="crm" />
     </div>
   </section>
 

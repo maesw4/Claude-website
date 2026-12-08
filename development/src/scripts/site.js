@@ -345,5 +345,39 @@ if (form) {
   show(0);
 }
 
+/* ---------- Films: muted loops + shared player ---------- */
+const modal = $('[data-vmodal]');
+if (modal) {
+  const mv = $('[data-vmodal-video]', modal);
+  const mt = $('[data-vmodal-title]', modal);
+  let opener = null;
+  const close = () => { mv.pause(); modal.close(); };
+  $$('[data-film]').forEach((b) => b.addEventListener('click', () => {
+    opener = b;
+    mt.textContent = b.dataset.filmTitle || '';
+    if (mv.getAttribute('src') !== b.dataset.film) { mv.src = b.dataset.film; mv.poster = b.dataset.filmPoster || ''; }
+    modal.showModal();
+    mv.currentTime = 0;
+    mv.play().catch(() => {});
+  }));
+  $('[data-vmodal-close]', modal).addEventListener('click', close);
+  modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+  modal.addEventListener('close', () => { mv.pause(); opener?.focus({ preventScroll: true }); });
+}
+
+// Muted loops play only while visible, and never with reduced motion or data saver on.
+const loops = $$('[data-film-loop]');
+const saveData = navigator.connection && navigator.connection.saveData;
+if (loops.length && !reduced && !saveData && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+    const v = en.target;
+    if (en.isIntersecting) {
+      v.preload = 'auto';
+      v.play().then(() => v.classList.add('is-playing')).catch(() => {});
+    } else v.pause();
+  }), { threshold: 0.25 });
+  loops.forEach((v) => io.observe(v));
+}
+
 /* ---------- Current year etc. ---------- */
 document.documentElement.classList.add('js-ready');

@@ -1,0 +1,45 @@
+---
+// A real AutoFlow film: poster (or muted autoplay loop) + play button that opens the shared player with sound.
+// variant: 'card' (default) | 'hero' | 'wide'
+import { videos } from '../data/videos.js';
+
+const { id, variant = 'card', caption = true, class: cls = '', eager = false } = Astro.props;
+const v = videos[id];
+const label = `Play: ${v.title} (${v.duration}${v.lang === 'NL' ? ', in Dutch' : ''})`;
+---
+<figure class:list={['film', `film--${variant}`, cls]} data-reveal>
+  <button
+    type="button"
+    class="film__frame"
+    data-film={v.src}
+    data-film-poster={v.poster}
+    data-film-title={v.title}
+    aria-label={label}
+  >
+    <img src={v.poster} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" width="1280" height="720" />
+    {v.loop && (
+      <video class="film__loop" src={v.loop} muted loop playsinline preload="metadata" aria-hidden="true" data-film-loop></video>
+    )}
+    <span class="film__shade" aria-hidden="true"></span>
+    <span class="film__play" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg>
+    </span>
+    {variant !== 'hero' && (
+      <span class="film__meta" aria-hidden="true">
+        <span class="film__dur mono">Play · {v.duration}</span>
+        {v.lang === 'NL' && <span class="film__lang mono">NL</span>}
+      </span>
+    )}
+  </button>
+  {variant === 'hero' ? (
+    <figcaption class="film__cap film__cap--hero">
+      <span class="mono">▶ Watch with sound · {v.duration}</span>
+      <b>{v.title}</b>
+    </figcaption>
+  ) : caption && (
+    <figcaption class="film__cap">
+      <span class="mono">{v.kicker}</span>
+      <b>{v.title}</b>
+    </figcaption>
+  )}
+</figure>

@@ -1,0 +1,40 @@
+---
+import Film from './Film.astro';
+import { people } from '../data/videos.js';
+
+const { fig = 'The people' } = Astro.props;
+const f = people.founder;
+---
+<section class="section">
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <div>
+        <div class="fig" data-reveal><b>ON CAMERA</b> {fig}</div>
+        <h2 class="h2" data-reveal>Real people.<br /><span class="hl">Not a ticket queue.</span></h2>
+      </div>
+      <p class="lead" data-reveal style="--d:80ms">
+        You talk to the people who build your system: in the audit, during the build and after go-live.
+        No account managers in between.
+      </p>
+    </div>
+    <div class="people">
+      <div class="person" data-reveal>
+        <div class="person__head">
+          <img class="avatar avatar--xl" src={f.photo} alt={f.name || 'Founder of AutoFlow Studio'} width="96" height="96" loading="lazy" />
+          <div>
+            {f.name && <b>{f.name}</b>}
+            <small>{f.role}</small>
+          </div>
+        </div>
+        <p>
+          Every film on this site is us explaining our work in our own words. If something on a page isn’t clear,
+          the free audit is thirty minutes with the person who’d build it.
+        </p>
+        <div class="btn-row">
+          <a href="/audit" class="btn btn--primary">Book a free audit <span class="arr">→</span></a>
+        </div>
+      </div>
+      <Film id="mission" />
+    </div>
+  </div>
+</section>
