@@ -161,3 +161,21 @@ body.menu-open { overflow: hidden; }
   .footer__top { grid-template-columns: 1fr; }
   .footer__cols { grid-template-columns: 1fr 1fr; }
 }
+
+/* ---------- Nav over light sections ---------- */
+.nav.is-light { background: #fff; }
+.nav.is-light.is-scrolled { background: rgba(255, 255, 255, 0.88); border-bottom-color: rgba(0, 0, 0, 0.08); }
+.nav.is-light .logo { color: #000; }
+.nav.is-light .logo__word span { color: rgba(0, 0, 0, 0.45); }
+.nav.is-light .nav__link,
+.nav.is-light .nav__login { color: rgba(0, 0, 0, 0.62); }
+.nav.is-light .nav__link:hover,
+.nav.is-light .nav__link[aria-expanded='true'],
+.nav.is-light .nav__link.is-active,
+.nav.is-light .nav__login:hover { color: #000; background: rgba(0, 0, 0, 0.04); }
+.nav.is-light .nav__actions .btn--primary { --bg: #000; --fg: #fff; --bd: #000; }
+.nav.is-light .nav__actions .btn--primary:hover { --bg: var(--lilac-deep); --bd: var(--lilac-deep); }
+.nav.is-light .nav__burger span { background: #000; }
+body.menu-open .nav.is-light { background: var(--black); }
+body.menu-open .nav.is-light .logo { color: var(--white); }
+body.menu-open .nav.is-light .nav__burger span { background: var(--white); }

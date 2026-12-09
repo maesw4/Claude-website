@@ -1,0 +1,50 @@
+---
+// Self-playing CRM demo for the homepage: a contact arrives, a deal is won, a task is ticked,
+// a follow-up reminder is set. Fictional sample data (see data/crm-demo.js). Driven by scripts/home.js.
+const deal = (name, co, v, extra = '') =>
+  `<div class="cd__deal ${extra}"><b>${co}</b><span>${name}</span><em>€${v.toLocaleString('en-US')}</em></div>`;
+---
+<div class="cd" data-crm-demo aria-hidden="true">
+  <div class="cd__bar"><i></i><i></i><i></i><span>crm.autoflowstudio.net</span></div>
+  <div class="cd__body">
+    <div class="cd__side">
+      <span class="cd__logo"></span>
+      <span class="is-on"></span><span></span><span></span><span></span>
+    </div>
+    <div class="cd__main">
+      <div class="cd__kpis">
+        <div><small>Open pipeline</small><b data-k="pipe" data-v="76700">€76,700</b></div>
+        <div><small>Won this month</small><b data-k="won" data-v="6">6</b></div>
+        <div><small>Tasks due</small><b data-k="tasks" data-v="3">3</b></div>
+      </div>
+      <div class="cd__board" data-board>
+        <div class="cd__col" data-col="lead">
+          <span class="cd__colh">Lead <i>2</i></span>
+          <Fragment set:html={deal('Warehouse shelving', 'Bakker Logistics', 26800)} />
+          <Fragment set:html={deal('Reception redesign', 'Mulder Bouw', 7300)} />
+        </div>
+        <div class="cd__col" data-col="proposal">
+          <span class="cd__colh">Proposal <i>2</i></span>
+          <Fragment set:html={deal('Office refit', 'Koffie Lab', 18400, 'is-hot')} />
+          <Fragment set:html={deal('Meeting pods ×4', 'Visser Installaties', 15200, 'is-mover')} />
+        </div>
+        <div class="cd__col" data-col="won">
+          <span class="cd__colh">Won <i>1</i></span>
+          <Fragment set:html={deal('Kitchen fit-out', 'Bos Catering', 12900, 'is-won')} />
+        </div>
+      </div>
+      <div class="cd__lower">
+        <ul class="cd__tasks" data-tasks>
+          <li class="is-target"><span class="cd__check"></span>Call Mila about meeting pods <em>Today</em></li>
+          <li><span class="cd__check"></span>Send revised quote to Koffie Lab <em>Today</em></li>
+          <li class="is-done"><span class="cd__check"></span>Confirm install date, Bos Catering <em>Done</em></li>
+        </ul>
+        <div class="cd__chart" data-chart>
+          <small>Won, last 6 months</small>
+          <div>{[38, 52, 46, 64, 58, 62].map((h) => <i style={`height:${h}%`}></i>)}</div>
+        </div>
+      </div>
+    </div>
+    <div class="cd__toasts" data-toasts></div>
+  </div>
+</div>

@@ -1,352 +1,450 @@
 ---
 import Base from '../layouts/Base.astro';
-import AppWindow from '../components/AppWindow.astro';
 import StackStrip from '../components/StackStrip.astro';
-import FlowCanvas from '../components/FlowCanvas.astro';
-import RunLog from '../components/RunLog.astro';
-import Process from '../components/Process.astro';
 import Metrics from '../components/Metrics.astro';
-import CTA from '../components/CTA.astro';
-import { solutions, categories } from '../data/solutions.js';
-import { links } from '../data/site.js';
 import Film from '../components/Film.astro';
-import ClientStory from '../components/ClientStory.astro';
 import Team from '../components/Team.astro';
+import CrmDemo from '../components/CrmDemo.astro';
+import Logo from '../components/Logo.astro';
+import { solutions, categories } from '../data/solutions.js';
+import { links, process } from '../data/site.js';
 import { videos, people } from '../data/videos.js';
+import { caseById } from '../data/cases.js';
+import '../styles/home.css';
 
-const cat = Object.fromEntries(categories.map((c) => [c.id, c.name]));
-const s = Object.fromEntries(solutions.map((x) => [x.slug, x]));
+const bySlug = Object.fromEntries(solutions.map((x) => [x.slug, x]));
+const capLinks = {
+  ai: ['ai-agents', 'lead-generation'],
+  software: ['custom-crm'],
+  automation: ['workflow-automation'],
+  data: ['api-integrations'],
+  apps: ['custom-software'],
+};
+
+// Problem stage: each tool has a scattered "before" spot and a tidy "after" spot around the hub (% of the stage).
+const tools = [
+  { name: 'Spreadsheet', a: [16, 14, -7], b: [17, 16] },
+  { name: 'Inbox', a: [60, 9, 5], b: [50, 6] },
+  { name: 'Webshop', a: [38, 44, 4], b: [83, 16] },
+  { name: 'Accounting', a: [82, 36, -6], b: [88, 56] },
+  { name: 'WhatsApp', a: [14, 66, 6], b: [12, 56] },
+  { name: 'Calendar', a: [50, 84, -4], b: [31, 89] },
+  { name: 'Old CRM', a: [84, 80, 8], b: [69, 89] },
+];
+
+const pipeline = [
+  { k: 'Lead', t: '09:14:02', d: 'Web form · Mila Visser, Visser Installaties' },
+  { k: 'CRM', t: '09:14:03', d: 'Contact and deal created, company enriched' },
+  { k: 'AI qualification', t: '09:14:05', d: 'Scored 86 / 100 · strong fit, active intent' },
+  { k: 'Follow-up', t: '09:16:40', d: 'Personal email drafted, approved in one click' },
+  { k: 'Appointment', t: '09:31:12', d: 'Intro call booked for Friday 10:00' },
+  { k: 'Customer', t: 'Fri 10:45', d: 'Deal won, onboarding tasks created' },
+];
+
+const homemade = caseById.homemade;
 ---
 <Base>
-  {/* ============ HERO ============ */}
-  <section class="hero">
-    <div class="hero__grid-bg" aria-hidden="true"></div>
-    <div class="wrap">
-      <div class="hero__split">
-        <div class="hero__copy">
-          <span class="eyebrow" data-reveal>Free CRM · Custom systems · One team</span>
-          <h1 class="display hero__title hero__title--split" data-reveal style="--d:60ms">
-            Your business<br />deserves <span class="hl">better software.</span>
-          </h1>
-          <p class="lead hero__lead" data-reveal style="--d:120ms">
-            Start today on <strong>our CRM, free and with no expiry</strong>. When you need something no product sells,
-            we engineer it: <strong>AI agents, automations and custom software</strong> that run quietly in the background.
-          </p>
-          <div class="hero__ctas" data-reveal style="--d:180ms">
-            <div class="btn-row">
-              <a href={links.crmSignup} class="btn btn--primary btn--lg" rel="noopener">Start free <span class="arr">→</span></a>
-              <a href="/audit" class="btn btn--ghost btn--lg">Book a free audit</a>
-            </div>
-            <div class="reassure"><span>No credit card</span><span>Custom builds live in weeks</span></div>
-          </div>
+  {/* ============ 1 · HERO (light, 3D) ============ */}
+  <section class="hh paper" data-tone="light">
+    <div class="hh__bg" aria-hidden="true"></div>
+    <div class="wrap hh__grid">
+      <div class="hh__copy">
+        <span class="eyebrow" data-reveal>Free CRM · Custom systems · One team</span>
+        <h1 class="display hh__title" data-reveal style="--d:60ms">
+          Your business<br />deserves <span class="hl">better software.</span>
+        </h1>
+        <p class="lead hh__lead" data-reveal style="--d:120ms">
+          Start free on our CRM. When you outgrow it, we engineer the AI, automations and software around you.
+        </p>
+        <div class="btn-row" data-reveal style="--d:180ms">
+          <a href={links.crmSignup} class="btn btn--primary btn--lg" rel="noopener">Start free <span class="arr">→</span></a>
+          <a href="/audit" class="btn btn--ghost btn--lg">Book a free audit</a>
         </div>
-
-        <div class="hero__media" data-reveal style="--d:140ms">
-          <Film id="manual" variant="hero" caption={false} eager />
-          <button
-            type="button"
-            class="qcard"
-            data-film={videos.client.src}
-            data-film-poster={videos.client.poster}
-            data-film-title={videos.client.title}
-            aria-label={`Play client story: ${people.khalan.name}, ${people.khalan.company} (${videos.client.duration})`}
-          >
-            <span class="qcard__q">{people.khalan.quote}</span>
-            <img class="avatar" src={people.khalan.photo} alt="" width="44" height="44" />
-            <span class="qcard__who">
-              <span>
-                <b>{people.khalan.name}</b>
-                <small>{people.khalan.role}, {people.khalan.company}</small>
-                <span class="qcard__watch mono">▶ Watch his story · {videos.client.duration}</span>
-              </span>
-            </span>
-          </button>
-        </div>
+        <button
+          type="button"
+          class="hh__proof"
+          data-reveal
+          style="--d:240ms"
+          data-film={videos.client.src}
+          data-film-poster={videos.client.poster}
+          data-film-title={videos.client.title}
+          aria-label={`Play client story: ${people.khalan.name}, ${people.khalan.company} (${videos.client.duration})`}
+        >
+          <img class="avatar" src={people.khalan.photo} alt="" width="44" height="44" />
+          <span>
+            <span class="hh__q">“I would definitely recommend…”</span>
+            <small>{people.khalan.name}, {people.khalan.company} <span class="mono">▶ Watch {videos.client.duration}</span></small>
+          </span>
+        </button>
       </div>
 
-      <div class="hero__shot" data-reveal style="--d:260ms">
-        <AppWindow id="hero-app" tab="overview" />
-        <div class="hero__caption" aria-hidden="true">Live preview, <b>click around</b>: drag deals, tick tasks, search contacts</div>
+      <div class="hero3d" data-hero3d>
+        {/* Fallback (no WebGL / no JS): the same ecosystem as a flat diagram */}
+        <div class="hero3d__fallback" aria-hidden="true">
+          <span class="hero3d__core"><Logo compact /></span>
+          {['CRM', 'AI Agents', 'Customer Data', 'Automations', 'Integrations', 'Analytics', 'Business Software'].map((l, i) => (
+            <span class="hero3d__chip" style={`--a:${i * (360 / 7) - 90}deg`}>{l}</span>
+          ))}
+        </div>
+        <p class="sr-only">
+          Illustration: CRM, AI agents, customer data, automations, integrations, analytics and business software, all connected
+          through one AutoFlow core.
+        </p>
+        <span class="hero3d__hint mono" aria-hidden="true">One connected system</span>
+      </div>
+    </div>
+    <StackStrip label="Built on platforms we trust" />
+  </section>
+
+  {/* ============ 2 · FILM (light → dark, grows on scroll) ============ */}
+  <section class="fx" data-fx data-tone="light" aria-labelledby="fx-title">
+    <div class="fx__sticky">
+      <div class="wrap fx__head">
+        <h2 class="h-ed" id="fx-title">
+          Your business might be worth millions.<br /><span class="fx__dim">It’s run by a spreadsheet.</span>
+        </h2>
+        <span class="mono fx__kick">0:24 · watch with sound</span>
+      </div>
+      <div class="fx__stage">
+        <div class="fx__frame">
+          <Film id="manual" variant="hero" caption={false} />
+        </div>
       </div>
     </div>
   </section>
 
-  <StackStrip />
-
-  <ClientStory />
-
-  {/* ============ TWO DOORS ============ */}
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head section-head--split">
-        <div>
-          <div class="fig" data-reveal><b>FIG. 01</b> Two ways in</div>
-          <h2 class="h2" data-reveal>Start free.<br />Scale custom.</h2>
-        </div>
-        <p class="lead" data-reveal style="--d:80ms">
-          Most businesses need proper software before they need custom software. So we built both: a CRM anyone can start on today,
-          and a studio for everything a product can’t do.
-        </p>
-      </div>
-
-      <div class="doors" data-reveal>
-        <div class="door">
-          <div class="door__top"><span class="tag tag--lilac">Product</span><span class="mono small">€0 · forever</span></div>
-          <h3 class="h2 door__title">The free CRM</h3>
-          <p class="body">Contacts, deals, pipeline, tasks and follow-ups in one clean workspace. No trial, no card, no seat tax.</p>
-          <div class="door__visual" aria-hidden="true">
-            <div class="minipipe">
-              <div class="minipipe__col"><span>Lead</span><div class="minipipe__card"></div><div class="minipipe__card"></div><div class="minipipe__card"></div></div>
-              <div class="minipipe__col"><span>Qualified</span><div class="minipipe__card"></div><div class="minipipe__card is-lilac"></div></div>
-              <div class="minipipe__col"><span>Proposal</span><div class="minipipe__card"></div><div class="minipipe__card"></div></div>
-              <div class="minipipe__col"><span>Won</span><div class="minipipe__card"></div></div>
+  {/* ============ 3 · PROBLEM → CONNECTED (light, scroll story) ============ */}
+  <section class="pb paper" data-pb data-tone="light" aria-labelledby="pb-title">
+    <div class="pb__sticky">
+      <div class="wrap pb__grid">
+        <div class="pb__copy">
+          <span class="mono step"><b>01</b> The problem</span>
+          <div class="pb__swap">
+            <div class="pb__state pb__state--a">
+              <h2 class="h2" id="pb-title">Seven tools.<br />Zero conversations.</h2>
+              <ul class="pb__pains">
+                <li><b>5×</b> the same customer, in five places</li>
+                <li><b>Mon 9:00</b> the report, rebuilt by hand</li>
+                <li><b>0</b> alerts when an automation breaks</li>
+              </ul>
+            </div>
+            <div class="pb__state pb__state--b">
+              <p class="h2" aria-hidden="true">One system.<br /><span class="hl">Everything talks.</span></p>
+              <ul class="pb__pains pb__pains--ok">
+                <li><b>1</b> customer record, everywhere</li>
+                <li><b>Live</b> reports that build themselves</li>
+                <li><b>Every run</b> logged and monitored</li>
+              </ul>
             </div>
           </div>
-          <ul class="door__list">
-            <li>For teams leaving spreadsheets and sticky notes behind</li>
-            <li>Set up in minutes, with nothing to install</li>
-          </ul>
-          <div class="door__foot">
+          <div class="pb__bar" aria-hidden="true"><span>Disconnected</span><i><b></b></i><span>Connected</span></div>
+        </div>
+
+        <div class="pb__stage" aria-hidden="true">
+          <svg class="pb__lines" viewBox="0 0 100 100" preserveAspectRatio="none">
+            {tools.map((t) => <path d={`M50 50 L${t.b[0]} ${t.b[1]}`} pathLength="1" />)}
+          </svg>
+          <span class="pb__hub"><Logo compact /><b>AutoFlow</b></span>
+          {tools.map((t, i) => (
+            <div class="pb__tool" style={`--x0:${t.a[0]}%;--y0:${t.a[1]}%;--r0:${t.a[2]}deg;--x1:${t.b[0]}%;--y1:${t.b[1]}%;--i:${i}`}>
+              <span class="pb__tname">{t.name}</span>
+              <span class="pb__tui"><i></i><i></i><i></i></span>
+              <span class="pb__badge"></span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* ============ 4 · APPROACH (dark, workflow animation) ============ */}
+  <section class="ap" aria-labelledby="ap-title">
+    <div class="wrap">
+      <div class="ap__head">
+        <div>
+          <span class="mono step"><b>02</b> Our approach</span>
+          <h2 class="h2" id="ap-title" data-reveal>Business infrastructure,<br /><span class="hl">engineered around you.</span></h2>
+        </div>
+        <div class="ap__film" data-reveal style="--d:80ms">
+          <Film id="workflow" />
+        </div>
+      </div>
+
+      <div class="run" data-flow data-reveal>
+        <div class="run__track">
+          <div class="run__rail" aria-hidden="true"><i></i></div>
+          <span class="run__packet" aria-hidden="true"></span>
+          {pipeline.map((p, i) => (
+            <button type="button" class="run__node" data-i={i} aria-pressed={i === 0 ? 'true' : 'false'}>
+              <span class="run__dot" aria-hidden="true"></span>
+              <span class="mono run__n">{String(i + 1).padStart(2, '0')}</span>
+              <span class="run__k">{p.k}</span>
+            </button>
+          ))}
+        </div>
+        <div class="run__log">
+          <span class="mono run__tag">Example run · lead-flow</span>
+          <div class="run__lines">
+            {pipeline.map((p, i) => (
+              <p class:list={['run__line', { 'is-on': i === 0 }]} data-line={i}>
+                <span class="mono">{p.t}</span><b>{p.k}</b><span>{p.d}</span>
+              </p>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <ul class="ap__principles">
+        <li data-reveal><b>Versioned code</b><span>Tests, retries, error handling.</span></li>
+        <li data-reveal style="--d:60ms"><b>Humans approve</b><span>Anything with outside impact.</span></li>
+        <li data-reveal style="--d:120ms"><b>Every run logged</b><span>See what happened, and why.</span></li>
+        <li data-reveal style="--d:180ms"><b>You own it</b><span>Repo, data and hosting.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  {/* ============ 5 · TWO DIRECTIONS (lilac) ============ */}
+  <section class="dir paper paper--lilac" data-tone="light" aria-labelledby="dir-title">
+    <div class="wrap">
+      <div class="dir__head">
+        <span class="mono step"><b>03</b> Two ways in</span>
+        <h2 class="h2" id="dir-title" data-reveal>Start free. <span class="hl">Scale custom.</span></h2>
+      </div>
+
+      <div class="dir__grid">
+        <article class="dir__card dir__card--crm" data-reveal>
+          <header class="dir__top">
+            <div>
+              <span class="tag tag--lilac">Product · €0 forever</span>
+              <h3 class="h-ed">The free CRM</h3>
+              <p>Contacts, deals, tasks and follow-ups in one clean workspace. No trial, no card.</p>
+            </div>
             <div class="btn-row">
               <a href={links.crmSignup} class="btn btn--primary" rel="noopener">Start free <span class="arr">→</span></a>
-              <a href="/crm" class="link-arrow">Tour the CRM <span class="arr">→</span></a>
+              <a href="/crm" class="link-arrow">Tour <span class="arr">→</span></a>
+            </div>
+          </header>
+          <CrmDemo />
+        </article>
+
+        <article class="dir__card dir__card--studio" data-reveal style="--d:100ms">
+          <header class="dir__top">
+            <div>
+              <span class="tag">Studio · fixed quote</span>
+              <h3 class="h-ed">Custom software &amp; automation</h3>
+              <p>AI agents, integrations and systems built around how you work, in code you own.</p>
+            </div>
+          </header>
+          <div class="sys" data-sys aria-hidden="true">
+            <svg class="sys__svg" viewBox="0 0 400 260" preserveAspectRatio="none">
+              {['M200 130 C150 120 110 60 70 52', 'M200 130 C250 120 290 60 330 52', 'M200 130 C140 140 100 200 64 208', 'M200 130 C260 140 300 200 336 208', 'M200 130 L200 230', 'M200 130 L200 28'].map((d, i) => (
+                <g style={`--i:${i}`}><path class="sys__edge" d={d} /><path class="sys__pulse" d={d} pathLength="1" /></g>
+              ))}
+            </svg>
+            <span class="sys__node sys__node--core" style="--x:50%;--y:50%">AI agent</span>
+            <span class="sys__node" style="--x:17.5%;--y:20%">Gmail</span>
+            <span class="sys__node" style="--x:82.5%;--y:20%">Webshop</span>
+            <span class="sys__node" style="--x:16%;--y:80%">Accounting</span>
+            <span class="sys__node" style="--x:84%;--y:80%">Your CRM</span>
+            <span class="sys__node" style="--x:50%;--y:88.5%">Database</span>
+            <span class="sys__node" style="--x:50%;--y:10.8%">Slack</span>
+          </div>
+          <div class="sys__log" data-sys-log aria-hidden="true">
+            <span class="c"># invoice-flow · example day</span>
+            <span><b>▸</b> 48 invoices received, read, matched</span>
+            <span><b>▸</b> 46 booked automatically</span>
+            <span><b>▸</b> 2 sent to Lotte for approval</span>
+            <span class="g">✓ done · every step logged</span>
+          </div>
+          <div class="btn-row dir__foot">
+            <a href="/audit" class="btn btn--white">Book a free audit <span class="arr">→</span></a>
+            <a href="/solutions" class="link-arrow">Solutions <span class="arr">→</span></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  {/* ============ 6 · WHAT WE BUILD (light, interactive) ============ */}
+  <section class="cap paper" data-tone="light" aria-labelledby="cap-title">
+    <div class="wrap">
+      <div class="cap__grid" data-cap>
+        <div class="cap__left">
+          <span class="mono step"><b>04</b> What we build</span>
+          <h2 class="h-ed" id="cap-title" data-reveal>Five things we build most. <span class="cap__dim">Each one starts from your process.</span></h2>
+          <ol class="cap__list">
+            {categories.map((c, i) => (
+              <li class:list={['cap__item', { 'is-on': i === 0 }]} data-cap-item={i}>
+                <button type="button" class="cap__btn" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`cap-p-${c.id}`}>
+                  <span class="mono cap__n">{String(i + 1).padStart(2, '0')}</span>
+                  <span class="cap__name">{c.name}</span>
+                  <span class="cap__plus" aria-hidden="true"></span>
+                </button>
+                <div class="cap__body" id={`cap-p-${c.id}`}>
+                  <div>
+                    <p>{c.blurb}</p>
+                    <div class="cap__links">
+                      {capLinks[c.id].map((sl) => (
+                        <a href={`/solutions/${sl}`} class="link-arrow">{bySlug[sl].name} <span class="arr">→</span></a>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div class="cap__viz" aria-hidden="true">
+          <div class="cap__scene is-on" data-scene="0">
+            <div class="viz-ai">
+              <span class="u">Where is my order 10482?</span>
+              <span class="a">It’s out for delivery, arriving between 14:00 and 16:00 today.</span>
+              <span class="u">Can I change the address?</span>
+              <span class="a a--handoff">Passing you to Lotte, she can change it right away.</span>
+              <span class="viz__tag mono">Hands real issues to a human</span>
+            </div>
+          </div>
+          <div class="cap__scene" data-scene="1">
+            <div class="viz-dash">
+              <div class="viz-dash__kpis"><span><small>Pipeline</small><b>€148k</b></span><span><small>Won</small><b>23</b></span><span><small>Win rate</small><b>38%</b></span></div>
+              <div class="viz-dash__bars">{[34, 46, 40, 58, 52, 70, 64, 84, 76, 96].map((h, i) => <i style={`--h:${h}%;--i:${i}`}></i>)}</div>
+              <span class="viz__tag mono">Your process, your fields, your reports</span>
+            </div>
+          </div>
+          <div class="cap__scene" data-scene="2">
+            <div class="viz-wf">
+              <div class="viz-wf__row">
+                {['Inbox', 'Read', 'Match', 'Book'].map((s, i) => <span style={`--i:${i}`}>{s}</span>)}
+                <i class="viz-wf__dot"></i>
+              </div>
+              <span class="viz__tag mono">Runs every time an invoice lands</span>
+            </div>
+          </div>
+          <div class="cap__scene" data-scene="3">
+            <div class="viz-int">
+              <code><b>POST</b> /webhooks/order.paid</code>
+              <div class="viz-int__fan">{['CRM', 'Accounting', 'Stock', 'Email'].map((s, i) => <span style={`--i:${i}`}>{s} <em>✓</em></span>)}</div>
+              <span class="viz__tag mono">One event, every system updated</span>
+            </div>
+          </div>
+          <div class="cap__scene" data-scene="4">
+            <div class="viz-app">
+              <span class="viz-app__side"><i></i><i></i><i></i><i></i></span>
+              <span class="viz-app__top"></span>
+              <span class="viz-app__card viz-app__card--1"><small>Open quotes</small><b>12</b></span>
+              <span class="viz-app__card viz-app__card--2"><small>Approved</small><b>€38.4k</b></span>
+              <span class="viz-app__card viz-app__card--3"></span>
+              <span class="viz__tag mono">Client portal · quoting tool · dashboard</span>
             </div>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
 
-        <div class="door door--studio">
-          <div class="door__top"><span class="tag">Studio</span><span class="mono small">Fixed quote · you own it</span></div>
-          <h3 class="h2 door__title">Custom systems</h3>
-          <p class="body">AI agents, automations, integrations and software built around how your business actually runs, in code you own.</p>
-          <div class="door__visual" aria-hidden="true">
-            <pre class="term"><span class="c"># invoice-flow · today</span>
-<span class="k">▸</span> <span class="w">48 invoices</span> received, read, matched
-<span class="k">▸</span> <span class="w">46</span> booked automatically
-<span class="k">▸</span> <span class="w">2</span> sent to Lotte for approval
-<span class="g">✓ 9.6 hours of admin, gone</span></pre>
+  {/* ============ 7 · HOW IT WORKS (dark, horizontal on scroll) ============ */}
+  <section class="hw" data-hw aria-labelledby="hw-title">
+    <div class="hw__sticky">
+      <div class="wrap hw__head">
+        <div>
+          <span class="mono step"><b>05</b> How it works</span>
+          <h2 class="h2" id="hw-title">From mess <span class="hl">to flow.</span></h2>
+        </div>
+        <div class="hw__rail" aria-hidden="true">
+          <i><b></b></i>
+          {process.map((p, i) => <span style={`--i:${i}`}>{p.key}</span>)}
+        </div>
+      </div>
+      <div class="hw__viewport">
+        <ol class="hw__track">
+          {process.map((p, i) => (
+            <li class="hw__card" style={`--i:${i}`}>
+              <span class="hw__num">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="h3">{p.key}</h3>
+              <p>{p.body}</p>
+              <span class="mono hw__out">→ {p.out}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  {/* ============ 8 · PROOF (light, editorial) ============ */}
+  <section class="pr paper" data-tone="light" aria-labelledby="pr-title">
+    <div class="wrap">
+      <div class="pr__head">
+        <span class="mono step"><b>06</b> Proof</span>
+        <h2 class="h2" id="pr-title" data-reveal>Measured in hours <span class="hl">and euros.</span></h2>
+      </div>
+
+      <div class="pr__story">
+        <Film id="client" caption={false} />
+        <div class="pr__quote" data-reveal>
+          <span class="mono pr__kick">On camera · client story</span>
+          <p class="pr__q">“I would definitely <span class="hl">recommend</span>… check them out.”</p>
+          <div class="pr__who">
+            <img class="avatar avatar--lg" src={people.khalan.photo} alt={people.khalan.name} width="64" height="64" loading="lazy" />
+            <div><b>{people.khalan.name}</b><small>{people.khalan.role}, {people.khalan.company}</small></div>
           </div>
-          <ul class="door__list">
-            <li>For businesses whose edge is a process no SaaS understands</li>
-            <li>Engineered, tested and monitored. Not glued together.</li>
-          </ul>
-          <div class="door__foot">
-            <div class="btn-row">
-              <a href="/audit" class="btn btn--white">Book a free audit <span class="arr">→</span></a>
-              <a href="/solutions" class="link-arrow">Explore solutions <span class="arr">→</span></a>
-            </div>
+          <dl class="pr__nums">
+            {homemade.metrics.map((m) => <div><dt>{m.value}</dt><dd>{m.label}</dd></div>)}
+          </dl>
+          <a href="/work#homemade" class="link-arrow">Read the Homemade case <span class="arr">→</span></a>
+        </div>
+      </div>
+
+      <div class="pr__wall">
+        <Metrics picks={[['logistics', 0], ['leadgen', 0], ['support', 0], ['outreach', 0]]} />
+        <a href="/work" class="link-arrow">All case studies <span class="arr">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="paper paper--lilac home-team" data-tone="light">
+    <Team />
+  </div>
+
+  {/* ============ 9 · FINAL CTA (dark) ============ */}
+  <section class="end" aria-labelledby="end-title">
+    <div class="end__glow" aria-hidden="true"></div>
+    <svg class="end__lines" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      {Array.from({ length: 13 }, (_, i) => {
+        const y = 24 + i * 46;
+        return <path d={`M-20 ${y} C 380 ${y}, 470 300, 600 300 S 820 ${600 - y}, 1220 ${600 - y}`} pathLength="1" style={`--i:${i}`} />;
+      })}
+    </svg>
+    <div class="wrap end__inner">
+      <span class="eyebrow" data-reveal>Your move</span>
+      <h2 class="h1" id="end-title" data-reveal style="--d:60ms">Let’s make it <span class="hl">flow.</span></h2>
+      <div class="end__grid">
+        <div class="end__opt" data-reveal style="--d:120ms">
+          <span class="mono">Start today · €0</span>
+          <h3 class="h-ed h-ed--sm">Get started with the free CRM</h3>
+          <p>Set up in minutes. No credit card, no trial that expires.</p>
+          <a href={links.crmSignup} class="btn btn--white" rel="noopener">Start free <span class="arr">→</span></a>
+        </div>
+        <div class="end__opt end__opt--main" data-reveal style="--d:180ms">
+          <span class="mono">30 minutes · free</span>
+          <h3 class="h-ed h-ed--sm">Book a free audit. What do you want gone?</h3>
+          <form class="intake" data-intake>
+            <span class="intake__prompt" aria-hidden="true">&gt;</span>
+            <label for="intake-in" class="sr-only">Describe the work you want automated</label>
+            <input id="intake-in" type="text" placeholder="e.g. copying web-form leads into our CRM" autocomplete="off" />
+            <button class="btn btn--primary" type="submit">Book my audit <span class="arr">→</span></button>
+          </form>
+          <div class="intake-ex">
+            <button type="button" data-example="Typing supplier invoices into our accounting software">Typing invoices</button>
+            <button type="button" data-example="Answering the same customer questions on WhatsApp all day">Same questions all day</button>
+            <button type="button" data-example="Building the weekly sales report by hand">The weekly report</button>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  {/* ============ PROBLEM ============ */}
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head section-head--split">
-        <div>
-          <div class="fig" data-reveal><b>FIG. 02</b> The problem</div>
-          <h2 class="h2" data-reveal>Systems that<br />never spoke.</h2>
-        </div>
-        <p class="lead" data-reveal style="--d:80ms">
-          Growing businesses don’t lack tools. They have too many, none of them connected, and a team that quietly became the glue between them.
-        </p>
-      </div>
-      <div class="problem">
-        <div class="problem__item" data-reveal>
-          <div class="problem__n">5<small>tools</small></div>
-          <h3>One customer, five versions</h3>
-          <p>Shop, CRM, inbox, accounting and a spreadsheet each hold a slightly different truth.</p>
-        </div>
-        <div class="problem__item" data-reveal style="--d:80ms">
-          <div class="problem__n">Mon<small>9:00</small></div>
-          <h3>The report rebuilt by hand</h3>
-          <p>Every week someone exports, pastes and formats the same numbers. Then does it again.</p>
-        </div>
-        <div class="problem__item" data-reveal style="--d:160ms">
-          <div class="problem__n">0<small>alerts</small></div>
-          <h3>Automations that fail silently</h3>
-          <p>The zap broke three weeks ago. Nobody noticed until a customer did.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  {/* ============ HOW IT RUNS ============ */}
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head section-head--split">
-        <div>
-          <div class="fig" data-reveal><b>FIG. 03</b> What we build</div>
-          <h2 class="h2" data-reveal>Software that works<br /><span class="hl">in the background.</span></h2>
-        </div>
-        <p class="lead" data-reveal style="--d:80ms">
-          Here’s a real pattern we ship: a lead arrives, gets researched and scored, and a personal email is drafted.
-          A human approves it in one click. <strong>Seconds instead of a morning.</strong>
-        </p>
-      </div>
-      <div data-reveal><FlowCanvas /></div>
-      <div class="show">
-        <div data-reveal>
-          <RunLog
-            title="lead-flow · run #2,418"
-            steps={[
-              ['09:14:02', 'Lead received', 'Web form · Mila Visser, Visser Installaties'],
-              ['09:14:03', 'Company enriched', '42 employees · hiring 3 installers'],
-              ['09:14:05', 'AI scored', '86 / 100 · strong fit, active intent'],
-              ['09:14:07', 'Email drafted', 'Mentions their hiring post'],
-              ['09:16:40', 'Approved in Slack', 'Lotte · 1 click'],
-              ['09:16:41', 'Sent & logged', 'CRM deal + follow-up task on Friday'],
-            ]}
-            done="Lead answered in 2m 39s · industry average is hours"
-          />
-        </div>
-        <div class="show__note" data-reveal style="--d:80ms">
-          <span class="mono small">Why this matters</span>
-          <h3>Engineered like infrastructure, not glued like a zap.</h3>
-          <ul>
-            <li><span><b>Versioned code</b> with tests, retries and error handling</span></li>
-            <li><span><b>Humans approve</b> anything with outside impact</span></li>
-            <li><span><b>Every run logged</b>, so you can see what happened and why</span></li>
-            <li><span><b>You own it</b>: the repo, the data, the hosting account</span></li>
-          </ul>
-          <a href="/solutions/workflow-automation" class="link-arrow">How we automate workflows <span class="arr">→</span></a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  {/* ============ CAPABILITIES BENTO ============ */}
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head section-head--split">
-        <div>
-          <div class="fig" data-reveal><b>FIG. 04</b> Capabilities</div>
-          <h2 class="h2" data-reveal>Business infrastructure,<br />engineered around you.</h2>
-        </div>
-        <p class="lead" data-reveal style="--d:80ms">Six things we build most. Every one starts from your process, not a template.</p>
-      </div>
-      <div class="bento" data-reveal>
-        <a href="/solutions/ai-agents" class="bento__tile bento__tile--wide">
-          <span class="mono bento__cat">{cat.ai}</span>
-          <h3>{s['ai-agents'].name}</h3>
-          <div class="bento__viz viz-chat" aria-hidden="true">
-            <span class="u">Where is my order 10482?</span>
-            <span class="a">It’s out for delivery with PostNL, arriving between 14:00–16:00 today.</span>
-          </div>
-          <p>{s['ai-agents'].short}</p>
-          <span class="bento__go">Explore <span class="arr">→</span></span>
-        </a>
-        <a href="/solutions/custom-crm" class="bento__tile bento__tile--wide">
-          <span class="mono bento__cat">{cat.software}</span>
-          <h3>{s['custom-crm'].name}</h3>
-          <div class="bento__viz viz-bars" aria-hidden="true">
-            {[30, 42, 38, 55, 48, 66, 60, 78, 72, 92].map((h) => <i style={`height:${h}%`}></i>)}
-          </div>
-          <p>{s['custom-crm'].short}</p>
-          <span class="bento__go">Explore <span class="arr">→</span></span>
-        </a>
-        <a href="/solutions/lead-generation" class="bento__tile">
-          <span class="mono bento__cat">{cat.ai}</span>
-          <h3>{s['lead-generation'].name}</h3>
-          <p>{s['lead-generation'].short}</p>
-          <span class="bento__go">Explore <span class="arr">→</span></span>
-        </a>
-        <a href="/solutions/workflow-automation" class="bento__tile">
-          <span class="mono bento__cat">{cat.automation}</span>
-          <h3>{s['workflow-automation'].name}</h3>
-          <div class="bento__viz viz-nodes" aria-hidden="true"><span>Inbox</span><i></i><span class="on">Parse</span><i></i><span>Book</span></div>
-          <p>{s['workflow-automation'].short}</p>
-          <span class="bento__go">Explore <span class="arr">→</span></span>
-        </a>
-        <a href="/solutions/api-integrations" class="bento__tile">
-          <span class="mono bento__cat">{cat.data}</span>
-          <h3>{s['api-integrations'].name}</h3>
-          <div class="bento__viz viz-code" aria-hidden="true"><span class="k">POST</span> <span class="w">/webhooks/order.paid</span><br />→ crm · accounting · stock <span class="k">✓</span></div>
-          <p>{s['api-integrations'].short}</p>
-          <span class="bento__go">Explore <span class="arr">→</span></span>
-        </a>
-        <a href="/solutions/custom-software" class="bento__tile bento__tile--full">
-          <span class="mono bento__cat">{cat.apps}</span>
-          <h3>{s['custom-software'].name}</h3>
-          <p>{s['custom-software'].short} Client portals, quoting tools, internal dashboards, AI-powered products.</p>
-          <span class="bento__go">Explore <span class="arr">→</span></span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  {/* ============ PROCESS ============ */}
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head section-head--split">
-        <div>
-          <div class="fig" data-reveal><b>FIG. 05</b> Process</div>
-          <h2 class="h2" data-reveal>From mess<br />to flow.</h2>
-        </div>
-        <p class="lead" data-reveal style="--d:80ms">Five steps, each with something concrete in your hands. You approve a fixed quote before we write production code.</p>
-      </div>
-      <Process />
-    </div>
-  </section>
-
-  {/* ============ RESULTS (paper) ============ */}
-  <section class="section paper">
-    <div class="wrap">
-      <div class="section-head section-head--split">
-        <div>
-          <div class="fig" data-reveal><b>FIG. 06</b> Results</div>
-          <h2 class="h2" data-reveal>Measured in hours<br />and euros.</h2>
-        </div>
-        <div data-reveal style="--d:80ms">
-          <p class="lead">Not “efficiency gains”. Real numbers from systems we built for real clients.</p>
-          <a href="/work" class="link-arrow" style="margin-top:20px">Read the case studies <span class="arr">→</span></a>
-        </div>
-      </div>
-      <Metrics />
-    </div>
-  </section>
-
-  {/* ============ PRINCIPLES ============ */}
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head section-head--split">
-        <div>
-          <div class="fig" data-reveal><b>FIG. 07</b> Principles</div>
-          <h2 class="h2" data-reveal>Not another<br />automation agency.</h2>
-        </div>
-        <p class="lead" data-reveal style="--d:80ms">Plenty of agencies resell no-code platforms. We’re engineers. Here’s what that changes for you.</p>
-      </div>
-      <div class="principles">
-        <div class="principle" data-reveal><span class="principle__n">01</span><div><h3>Engineering first</h3><p>Real code with tests, version control and monitoring. It doesn’t break when a platform changes its pricing or its API.</p></div></div>
-        <div class="principle" data-reveal style="--d:80ms"><span class="principle__n">02</span><div><h3>Custom by default</h3><p>We map how you work before choosing any tool. No templates forced onto your process.</p></div></div>
-        <div class="principle" data-reveal><span class="principle__n">03</span><div><h3>You own everything</h3><p>Your repository, your data, your hosting account. If a vendor shuts down tomorrow, your systems keep running.</p></div></div>
-        <div class="principle" data-reveal style="--d:80ms"><span class="principle__n">04</span><div><h3>Honest about fit</h3><p>If an off-the-shelf tool, or our free CRM, solves it, we’ll tell you. Custom only when it pays for itself.</p></div></div>
-      </div>
-    </div>
-  </section>
-
-  {/* ============ INTAKE ============ */}
-  <section class="section section--tight">
-    <div class="wrap" style="max-width: 900px;">
-      <div class="fig" data-reveal><b>FIG. 08</b> Start here</div>
-      <h2 class="h2" style="margin: 24px 0 28px;" data-reveal>What do you want gone?</h2>
-      <form class="intake" data-intake data-reveal>
-        <span class="intake__prompt" aria-hidden="true">&gt;</span>
-        <label for="intake-in" class="sr-only">Describe the work you want automated</label>
-        <input id="intake-in" type="text" placeholder="e.g. copying web-form leads into our CRM by hand" autocomplete="off" />
-        <button class="btn btn--primary" type="submit">Get my audit <span class="arr">→</span></button>
-      </form>
-      <div class="intake-ex" data-reveal style="--d:80ms">
-        <button type="button" data-example="Typing supplier invoices into our accounting software">Typing invoices into accounting</button>
-        <button type="button" data-example="Answering the same customer questions on WhatsApp all day">Answering the same questions</button>
-        <button type="button" data-example="Building the weekly sales report by hand">Building the weekly report</button>
-        <button type="button" data-example="Researching leads before every sales call">Researching every lead</button>
-      </div>
-    </div>
-  </section>
-
-  <Team />
-
-  <CTA variant="both" />
+  <script>
+    import '../scripts/home.js';
+  </script>
 </Base>

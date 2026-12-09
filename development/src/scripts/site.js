@@ -16,7 +16,19 @@ $$('[data-reveal]').forEach((el) => io.observe(el));
 
 /* ---------- Nav: scrolled state ---------- */
 const nav = $('[data-nav]');
-const onScroll = () => nav && nav.classList.toggle('is-scrolled', scrollY > 8);
+// The nav takes the tone of whatever section sits under it (light .paper or dark).
+let navTick = 0;
+const navTone = () => {
+  navTick = 0;
+  if (!nav) return;
+  nav.classList.toggle('is-scrolled', scrollY > 8);
+  const y = nav.offsetHeight + 2;
+  const under = document.elementsFromPoint(innerWidth / 2, y).find((el) => !nav.contains(el));
+  const tone = under && under.closest('[data-tone]');
+  nav.classList.toggle('is-light', tone ? tone.dataset.tone === 'light' : !!(under && under.closest('.paper')));
+};
+const onScroll = () => { if (!navTick) navTick = requestAnimationFrame(navTone); };
+addEventListener('resize', onScroll);
 addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
