@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import Process from '../../components/Process.astro';
+import HowItWorks from '../../components/HowItWorks.astro';
 import CTA from '../../components/CTA.astro';
 import { solutions, categories } from '../../data/solutions.js';
 import { caseById } from '../../data/cases.js';
@@ -15,41 +15,39 @@ const proof = {
   'api-integrations': ['logistics', 1],
   'custom-software': ['homemade', 0],
 };
+const catName = Object.fromEntries(categories.map((c) => [c.id, c.name]));
 ---
 <Base title="Solutions" description="AI systems, business software, workflow automation, integrations and custom applications, engineered around how your business runs.">
   <PageHero
-    fig={['FIG. 00', 'Solutions']}
     eyebrow="Custom systems studio"
     title={['Business infrastructure,', 'engineered around you.']}
-    lead="We design and build the systems that run underneath your business: <strong>AI agents, CRMs, automations, integrations and custom software</strong>. Explained in plain language, built in real code, owned by you."
+    lead="AI agents, CRMs, automations, integrations and custom software. Explained in plain language, built in real code, owned by you."
   >
     <div class="btn-row">
       <a href="/audit" class="btn btn--primary btn--lg">Book a free audit <span class="arr">→</span></a>
       <a href="#all" class="btn btn--ghost btn--lg">Browse solutions</a>
     </div>
+    <Fragment slot="visual">
+      <div class="hero3d hero3d--inner" data-hero3d>
+        <div class="hero3d__fallback" aria-hidden="true">
+          {categories.map((c, i) => <span class="hero3d__chip" style={`--a:${i * 72 - 90}deg`}>{c.name}</span>)}
+        </div>
+        <span class="hero3d__hint mono" aria-hidden="true">One connected system</span>
+      </div>
+    </Fragment>
   </PageHero>
 
-  {/* Categories */}
-  <section class="section section--tight">
-    <div class="wrap">
-      <div class="cats">
-        {categories.map((c, i) => (
-          <div class="cat" data-reveal style={`--d:${i * 60}ms`}>
-            <span class="mono">{String(i + 1).padStart(2, '0')}</span>
-            <h3>{c.name}</h3>
-            <p>{c.blurb}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
   {/* All solutions */}
-  <section class="section" id="all">
+  <section class="sec paper" id="all" data-tone="light">
     <div class="wrap">
-      <div class="section-head">
-        <div class="fig" data-reveal><b>FIG. 01</b> What we build</div>
-        <h2 class="h2" data-reveal>Pick the problem.<br />We’ll engineer the fix.</h2>
+      <div class="shead">
+        <div>
+          <span class="mono step"><b>01</b> What we build</span>
+          <h2 class="h2" data-reveal>Pick the problem. <span class="hl">We’ll engineer the fix.</span></h2>
+        </div>
+        <ul class="catchips" data-reveal style="--d:80ms">
+          {categories.map((c) => <li>{c.name}</li>)}
+        </ul>
       </div>
       <div class="sol-list">
         {solutions.map((s, i) => {
@@ -60,12 +58,12 @@ const proof = {
             <a href={`/solutions/${s.slug}`} class="sol" data-reveal>
               <span class="mono sol__n">{String(i + 1).padStart(2, '0')}</span>
               <div class="sol__main">
-                <span class="mono sol__cat">{categories.find((x) => x.id === s.category).name}</span>
+                <span class="mono sol__cat">{catName[s.category]}</span>
                 <h3 class="sol__name">{s.name}</h3>
                 <p class="sol__short">{s.short}</p>
               </div>
               <div class="sol__proof">
-                <b>{m.value}</b>
+                <b data-count>{m.value}</b>
                 <span>{m.label}<br /><em>{c.client}</em></span>
               </div>
               <span class="sol__go" aria-hidden="true">→</span>
@@ -76,15 +74,15 @@ const proof = {
     </div>
   </section>
 
-  {/* Platform vs custom (honesty section) */}
-  <section class="section paper">
+  {/* Platform vs custom */}
+  <section class="sec tone-dark">
     <div class="wrap">
-      <div class="section-head section-head--split">
+      <div class="shead">
         <div>
-          <div class="fig" data-reveal><b>FIG. 02</b> Honest fit</div>
-          <h2 class="h2" data-reveal>Platform or custom?<br /><span class="hl">We’ll tell you.</span></h2>
+          <span class="mono step"><b>02</b> Honest fit</span>
+          <h2 class="h2" data-reveal>Platform or custom? <span class="hl">We’ll tell you.</span></h2>
         </div>
-        <p class="lead" data-reveal style="--d:80ms">Custom isn’t always the answer. Here’s how we decide, and we’ll say so in the audit even when the answer isn’t us.</p>
+        <p class="lead" data-reveal style="--d:80ms">Custom isn’t always the answer. We’ll say so in the audit, even when the answer isn’t us.</p>
       </div>
       <div class="fit">
         <div class="fit__col" data-reveal>
@@ -100,7 +98,7 @@ const proof = {
           <h3 class="mono">Custom pays for itself when</h3>
           <ul class="checks">
             <li><span><b>Your process is your edge</b>, and tools force you to change it</span></li>
-            <li><span><b>Volume is high</b>, so subscriptions and per-task costs keep climbing</span></li>
+            <li><span><b>Volume is high</b>, so subscriptions keep climbing</span></li>
             <li><span><b>It’s business-critical</b> and needs tests, monitoring and alerts</span></li>
             <li><span><b>Data spans many systems</b> that must agree</span></li>
             <li><span><b>AI needs your data</b> and clear guardrails to be trusted</span></li>
@@ -110,47 +108,42 @@ const proof = {
     </div>
   </section>
 
-  {/* Process */}
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head section-head--split">
-        <div>
-          <div class="fig" data-reveal><b>FIG. 03</b> How we work</div>
-          <h2 class="h2" data-reveal>Analyze. Design. Build.<br />Deploy. <span class="hl">Flow.</span></h2>
-        </div>
-        <p class="lead" data-reveal style="--d:80ms">Every engagement follows the same five steps, so you always know what you’re getting next and what it costs.</p>
-      </div>
-      <Process />
-    </div>
+  <section class="paper paper--lilac" data-tone="light">
+    <HowItWorks num="03" title={['Analyze to', 'flow.']} />
   </section>
 
   {/* Engagement paths */}
-  <section class="section">
+  <section class="sec paper" data-tone="light">
     <div class="wrap">
-      <div class="section-head">
-        <div class="fig" data-reveal><b>FIG. 04</b> Ways to start</div>
-        <h2 class="h2" data-reveal>Three ways in.</h2>
+      <div class="shead">
+        <div>
+          <span class="mono step"><b>04</b> Ways to start</span>
+          <h2 class="h2" data-reveal>Three ways in.</h2>
+        </div>
       </div>
-      <div class="cards-3">
-        <div class="card-plain" data-reveal>
-          <span class="num">Free · 30 min</span>
+      <ol class="path path--cards" data-reveal>
+        <li class="path__step" style="--i:0">
+          <span class="path__dot" aria-hidden="true">1</span>
+          <span class="mono path__t">Free · 30 min</span>
           <h3>Audit</h3>
-          <p>We map your workflows and hand you a written roadmap: what to automate first, what it saves, what it costs. Yours to keep.</p>
+          <p>We map your workflows and hand you a written roadmap: what to automate first, what it saves, what it costs.</p>
           <a href="/audit" class="link-arrow">Book the audit <span class="arr">→</span></a>
-        </div>
-        <div class="card-plain" data-reveal style="--d:80ms">
-          <span class="num">Fixed price · 3 days – 4 weeks</span>
+        </li>
+        <li class="path__step" style="--i:1">
+          <span class="path__dot" aria-hidden="true">2</span>
+          <span class="mono path__t">Fixed price · 3 days to 4 weeks</span>
           <h3>Build</h3>
-          <p>Prototype, build and deploy one system end to end. Weekly demos, a fixed quote, and code you own at the end.</p>
+          <p>Prototype, build and deploy one system end to end. Weekly demos, a fixed quote, code you own.</p>
           <a href="/work" class="link-arrow">See past builds <span class="arr">→</span></a>
-        </div>
-        <div class="card-plain" data-reveal style="--d:160ms">
-          <span class="num">Monthly · optional</span>
+        </li>
+        <li class="path__step" style="--i:2">
+          <span class="path__dot" aria-hidden="true">3</span>
+          <span class="mono path__t">Monthly · optional</span>
           <h3>Care</h3>
           <p>We monitor, fix and keep improving your systems. A direct line to the engineers who built them.</p>
           <a href="/pricing" class="link-arrow">How pricing works <span class="arr">→</span></a>
-        </div>
-      </div>
+        </li>
+      </ol>
     </div>
   </section>
 

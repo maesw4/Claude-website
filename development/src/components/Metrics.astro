@@ -9,7 +9,7 @@ const items = picks.map(([id, i]) => ({ ...caseById[id].metrics[i], client: case
 <div class="metrics">
   {items.map((m, i) => (
     <div class="metric" data-reveal style={`--d:${(i % 3) * 80}ms`}>
-      <div class="metric__v">{m.value}<sup>{i + 1}</sup></div>
+      <div class="metric__v" data-count>{m.value}<sup>{i + 1}</sup></div>
       <div class="metric__l">{m.label}</div>
       <div class="metric__c mono">{m.client}</div>
     </div>

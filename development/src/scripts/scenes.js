@@ -44,8 +44,8 @@ if (!reduced) {
 }
 
 // Film: grows from a framed card to full width while the page dims to "cinema", then lifts back to light.
-const fx = $('[data-fx]');
-if (fx && !reduced) {
+$$('[data-fx]').forEach((fx) => {
+  if (reduced) return;
   scenes.push({
     el: fx,
     set(p) {
@@ -56,7 +56,7 @@ if (fx && !reduced) {
       fx.dataset.tone = dark > 0.5 ? 'dark' : 'light';
     },
   });
-}
+});
 
 // Problem: scattered tools snap into a ring around the AutoFlow hub; lines draw, copy flips.
 const pb = $('[data-pb]');
@@ -75,8 +75,7 @@ if (pb && !reduced) {
 if (pb && reduced) { pb.style.setProperty('--e', 1); pb.style.setProperty('--l', 1); pb.classList.add('is-b'); }
 
 // How it works: vertical scroll drives a horizontal track of steps.
-const hw = $('[data-hw]');
-if (hw) {
+$$('[data-hw]').forEach((hw) => {
   const track = $('.hw__track', hw);
   const view = $('.hw__viewport', hw);
   const cards = $$('.hw__card', hw);
@@ -113,18 +112,18 @@ if (hw) {
     // the vertical variant measures against the viewport, so run it whenever visible
     scenes[scenes.length - 1].always = false;
   } else cards.forEach((c) => c.classList.add('is-on'));
-}
+});
 queue();
 
 /* ---------- Workflow run (Lead → … → Customer) ---------- */
-const flow = $('[data-flow]');
-if (flow) {
+$$('[data-flow]').forEach((flow) => {
   const nodes = $$('.run__node', flow);
   const lines = $$('.run__line', flow);
   let i = 0, timer = 0, hold = 0;
   const set = (n) => {
     i = n;
     flow.style.setProperty('--at', i);
+    flow.style.setProperty('--n', nodes.length - 1);
     nodes.forEach((b, k) => {
       b.setAttribute('aria-pressed', String(k === i));
       b.classList.toggle('is-past', k < i);
@@ -135,7 +134,7 @@ if (flow) {
   nodes.forEach((b, k) => b.addEventListener('click', () => { hold = Date.now() + 8000; set(k); }));
   set(0);
   if (!reduced) whenVisible(flow, () => { clearInterval(timer); timer = setInterval(tick, 2100); }, () => clearInterval(timer), 0.35);
-}
+});
 
 /* ---------- Capabilities explorer ---------- */
 const cap = $('[data-cap]');
@@ -256,4 +255,31 @@ if (demo) {
   } else {
     whenVisible(demo, () => { if (!playing) { playing = true; play(); } }, () => { playing = false; runId++; }, 0.35);
   }
+}
+
+/* ---------- Count-up figures ---------- */
+const counters = $$('[data-count]');
+if (counters.length && !reduced) {
+  const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+    if (!en.isIntersecting) return;
+    io.unobserve(en.target);
+    const el = en.target;
+    const text = el.firstChild && el.firstChild.nodeType === 3 ? el.firstChild : null;
+    if (!text) return;
+    const full = text.nodeValue;
+    const m = full.match(/\d[\d,]*(\.\d+)?/);
+    if (!m || /\d\s*[–-]\s*\d/.test(full)) return;
+    const target = parseFloat(m[0].replace(/,/g, ''));
+    const dec = m[1] ? m[1].length - 1 : 0;
+    const t0 = performance.now();
+    const step = (t) => {
+      const q = clamp((t - t0) / 1200);
+      const v = target * (1 - Math.pow(1 - q, 3));
+      const str = dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-US');
+      text.nodeValue = full.slice(0, m.index) + str + full.slice(m.index + m[0].length);
+      if (q < 1) requestAnimationFrame(step); else text.nodeValue = full;
+    };
+    requestAnimationFrame(step);
+  }), { threshold: 0.6 });
+  counters.forEach((c) => io.observe(c));
 }

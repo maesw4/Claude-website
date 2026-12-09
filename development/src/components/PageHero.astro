@@ -1,14 +1,22 @@
 ---
-const { eyebrow, title = [], lead, fig } = Astro.props;
+// Inner-page hero: light with a soft lilac wash. Optional right-hand visual via <Fragment slot="visual">.
+const { eyebrow, title = [], lead, fig, crumb, tone = 'light' } = Astro.props;
+const split = Astro.slots.has('visual');
 ---
-<section class="phero">
-  <div class="wrap">
-    {fig && <div class="fig phero__fig" data-reveal><b>{fig[0]}</b> {fig[1]}</div>}
-    {eyebrow && <span class="eyebrow" data-reveal>{eyebrow}</span>}
-    <h1 class="h1 phero__title" data-reveal style="--d:60ms">
-      {title.map((line, i) => <span class:list={['phero__line', { hl: i === title.length - 1 && title.length > 1 }]}>{line}</span>)}
-    </h1>
-    {lead && <p class="lead phero__lead" data-reveal style="--d:120ms" set:html={lead} />}
-    <div class="phero__slot" data-reveal style="--d:180ms"><slot /></div>
+<section class:list={['ph', { paper: tone !== 'dark', 'paper--lilac': tone === 'lilac', 'ph--split': split }]} data-tone={tone === 'dark' ? 'dark' : 'light'}>
+  <div class="ph__bg" aria-hidden="true"></div>
+  <div class="wrap ph__grid">
+    <div class="ph__copy">
+      {crumb && <div class="mono ph__crumb" data-reveal><a href={crumb[1]}>{crumb[0]}</a> <span>/</span> <b>{crumb[2]}</b></div>}
+      {!crumb && fig && <span class="mono step" data-reveal><b>{fig[0]}</b> {fig[1]}</span>}
+      {eyebrow && <span class="eyebrow" data-reveal>{eyebrow}</span>}
+      <h1 class="h1 ph__title" data-reveal style="--d:60ms">
+        {title.map((line, i) => <span class:list={['ph__line', { hl: i === title.length - 1 && title.length > 1 }]}>{line}</span>)}
+      </h1>
+      {lead && <p class="lead ph__lead" data-reveal style="--d:120ms" set:html={lead} />}
+      {Astro.slots.has('default') && <div class="ph__slot" data-reveal style="--d:180ms"><slot /></div>}
+    </div>
+    {split && <div class="ph__visual" data-reveal style="--d:140ms"><slot name="visual" /></div>}
   </div>
+  <slot name="after" />
 </section>

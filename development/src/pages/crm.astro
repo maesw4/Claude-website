@@ -1,10 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
 import AppWindow from '../components/AppWindow.astro';
+import CrmDemo from '../components/CrmDemo.astro';
+import FilmGrow from '../components/FilmGrow.astro';
 import FAQ from '../components/FAQ.astro';
 import CTA from '../components/CTA.astro';
 import { links } from '../data/site.js';
-import Film from '../components/Film.astro';
 
 const features = [
   { tab: 'overview', n: '01', title: 'Business overview', body: 'Pipeline value, revenue trend, win rate and what your team did today, on one screen every morning.' },
@@ -12,6 +14,24 @@ const features = [
   { tab: 'contacts', n: '03', title: 'Contacts & companies', body: 'Every customer, lead and conversation in one place. Search anything in a keystroke.' },
   { tab: 'tasks', n: '04', title: 'Tasks & follow-ups', body: 'Reminders that make sure nobody is forgotten. Assign, schedule and tick off as a team.' },
 ];
+
+const starts = {
+  new: [
+    ['2 min', 'Create your workspace', 'Name your company, invite your team. That’s it.'],
+    ['10 min', 'Add your first deals', 'Type in the five deals you’re working on now. The pipeline does the rest.'],
+    ['Daily', 'Open the overview', 'Every morning: what’s due, what’s stuck, what moved.'],
+  ],
+  sheets: [
+    ['5 min', 'Import your sheet', 'Upload the CSV. Map the columns once. Your contacts are in.'],
+    ['15 min', 'Turn rows into deals', 'That “status” column becomes real pipeline stages with totals.'],
+    ['Forever', 'Stop sharing the file', 'One live source of truth, with who changed what and when.'],
+  ],
+  switch: [
+    ['10 min', 'Export from your CRM', 'HubSpot, Pipedrive and most CRMs export contacts and deals to CSV.'],
+    ['15 min', 'Import and check', 'We map the common fields for you. Duplicates are flagged, not multiplied.'],
+    ['Next invoice', 'Cancel the subscription', 'Keep the money. Or ask us to migrate everything during an audit.'],
+  ],
+};
 
 const faq = [
   ['Is it really free? What’s the catch?', 'It’s free with no trial and no expiry. We build custom systems for a living, and the CRM is how many businesses first get to know our work. Some will never need more, and that’s fine.'],
@@ -23,71 +43,66 @@ const faq = [
 ];
 ---
 <Base title="Free CRM" description="AutoFlow CRM: a free CRM for contacts, deals, pipeline and follow-ups. No trial, no credit card, no seat tax." context="crm">
-  <section class="phero glow">
-    <div class="hero__grid-bg" aria-hidden="true"></div>
-    <div class="wrap">
-      <span class="eyebrow" data-reveal>AutoFlow CRM · Free forever</span>
-      <h1 class="display" style="margin-top:24px" data-reveal>The free CRM.<br /><span class="hl">No trial. No seat tax.</span></h1>
-      <div class="hero__row" style="margin-top:28px">
-        <p class="lead" data-reveal style="--d:80ms">
-          Contacts, deals, pipeline and follow-ups in one clean workspace, built by engineers who build CRMs for a living.
-          <strong>Free for your whole team, with no time limit.</strong>
-        </p>
-        <div class="hero__ctas" data-reveal style="--d:140ms">
-          <div class="btn-row">
-            <a href={links.crmSignup} class="btn btn--primary btn--lg" rel="noopener">Start free <span class="arr">→</span></a>
-            <a href="#tour" class="btn btn--ghost btn--lg">Take the tour</a>
-          </div>
-          <div class="reassure"><span>No credit card</span><span>Set up in minutes</span></div>
-        </div>
-      </div>
-      <div class="hero__shot" data-reveal style="--d:220ms">
+  <PageHero
+    eyebrow="AutoFlow CRM · Free forever"
+    title={['The free CRM.', 'No trial. No seat tax.']}
+    lead="Contacts, deals, pipeline and follow-ups in one clean workspace. <strong>Free for your whole team, with no time limit.</strong>"
+  >
+    <div class="btn-row">
+      <a href={links.crmSignup} class="btn btn--primary btn--lg" rel="noopener">Start free <span class="arr">→</span></a>
+      <a href="#tour" class="btn btn--ghost btn--lg">Take the tour</a>
+    </div>
+    <div class="reassure"><span>No credit card</span><span>Set up in minutes</span></div>
+    <Fragment slot="after">
+      <div class="wrap ph__shot" data-reveal style="--d:220ms">
         <AppWindow id="crm-hero" tab="pipeline" />
-        <div class="hero__caption" aria-hidden="true">Try it: <b>drag a deal</b> to the next stage</div>
+        <div class="ph__cap mono" aria-hidden="true">Live preview · drag a deal to the next stage</div>
       </div>
+    </Fragment>
+  </PageHero>
+
+  {/* Replaces */}
+  <section class="rep paper" data-tone="light">
+    <div class="wrap rep__inner" data-reveal>
+      <span class="mono rep__label">Replaces</span>
+      <ul class="rep__list">
+        <li style="--i:0">The sales spreadsheet</li>
+        <li style="--i:1">Sticky-note reminders</li>
+        <li style="--i:2">“Flagged” emails as a to-do list</li>
+        <li style="--i:3">A €50 per seat CRM you half use</li>
+      </ul>
+      <span class="rep__eq">= one workspace, €0</span>
     </div>
   </section>
 
-  {/* ---------- Replaces ---------- */}
-  <section class="section section--tight">
-    <div class="wrap">
-      <div class="replace" data-reveal>
-        <span class="mono replace__label">Replaces</span>
-        <ul class="replace__list">
-          <li><s>The sales spreadsheet</s></li>
-          <li><s>Sticky-note reminders</s></li>
-          <li><s>“Flagged” emails as a to-do list</s></li>
-          <li><s>A €50 per seat CRM you half use</s></li>
+  <FilmGrow id="crm" title={['No CRM?', 'What’s going on?']} />
+
+  {/* Watch it work */}
+  <section class="sec paper paper--lilac" data-tone="light">
+    <div class="wrap watch">
+      <div class="watch__copy">
+        <span class="mono step"><b>01</b> Watch it work</span>
+        <h2 class="h2" data-reveal>See it<br /><span class="hl">in motion.</span></h2>
+        <ul class="watch__list">
+          <li data-reveal><b>New lead</b><span>lands in the pipeline the moment they fill in your form</span></li>
+          <li data-reveal style="--d:60ms"><b>Deal won</b><span>and the numbers update on their own</span></li>
+          <li data-reveal style="--d:120ms"><b>Task done</b><span>ticked off, visible to the whole team</span></li>
+          <li data-reveal style="--d:180ms"><b>Follow-up</b><span>reminder set, so nobody slips through</span></li>
         </ul>
-        <span class="replace__eq">= one workspace, €0</span>
       </div>
+      <div class="watch__demo" data-reveal style="--d:100ms"><CrmDemo /></div>
     </div>
   </section>
 
-  {/* ---------- Film ---------- */}
-  <section class="section section--tight">
-    <div class="wrap people">
-      <div>
-        <div class="fig" data-reveal><b>ON CAMERA</b> In 20 seconds</div>
-        <h2 class="h2" style="margin-top:28px" data-reveal>No CRM?<br /><span class="hl">What’s going on?</span></h2>
-        <p class="lead" style="margin-top:24px" data-reveal>Leads go unassigned, follow-ups slip and nobody knows which deal is closest to closing. Here’s the short version, from the team that built the CRM.</p>
-        <div class="btn-row" style="margin-top:28px" data-reveal>
-          <a href={links.crmSignup} class="btn btn--primary" rel="noopener">Start free <span class="arr">→</span></a>
-        </div>
-      </div>
-      <Film id="crm" />
-    </div>
-  </section>
-
-  {/* ---------- Feature tour ---------- */}
-  <section class="section" id="tour">
+  {/* Tour */}
+  <section class="sec paper" id="tour" data-tone="light">
     <div class="wrap">
-      <div class="section-head section-head--split">
+      <div class="shead">
         <div>
-          <div class="fig" data-reveal><b>FIG. 01</b> The tour</div>
-          <h2 class="h2" data-reveal>Everything a growing<br />team needs. Nothing it doesn’t.</h2>
+          <span class="mono step"><b>02</b> The tour</span>
+          <h2 class="h2" data-reveal>Everything a growing team needs. <span class="hl">Nothing it doesn’t.</span></h2>
         </div>
-        <p class="lead" data-reveal style="--d:80ms">Four views cover how small teams actually sell. Pick one to see it live.</p>
+        <p class="lead" data-reveal style="--d:80ms">Four views cover how small teams actually sell. Pick one to try it live.</p>
       </div>
       <div class="tour">
         <ol class="tour__list" data-toggle-group>
@@ -106,16 +121,16 @@ const faq = [
     </div>
   </section>
 
-  {/* ---------- Audience switch ---------- */}
-  <section class="section" data-toggle-scope>
+  {/* Getting started */}
+  <section class="sec tone-dark" data-toggle-scope>
     <div class="wrap">
-      <div class="section-head section-head--split">
+      <div class="shead">
         <div>
-          <div class="fig" data-reveal><b>FIG. 02</b> Getting started</div>
-          <h2 class="h2" data-reveal>Running in<br />one afternoon.</h2>
+          <span class="mono step"><b>03</b> Getting started</span>
+          <h2 class="h2" data-reveal>Running in <span class="hl">one afternoon.</span></h2>
         </div>
         <div data-reveal style="--d:80ms">
-          <p class="lead" style="margin-bottom:20px">Where are you starting from?</p>
+          <p class="small" style="margin-bottom:12px">Where are you starting from?</p>
           <div class="seg" role="group" aria-label="Where are you starting from?" data-toggle-group>
             <button type="button" data-toggle="new" aria-pressed="true">New to CRM</button>
             <button type="button" data-toggle="sheets" aria-pressed="false">Using spreadsheets</button>
@@ -123,69 +138,59 @@ const faq = [
           </div>
         </div>
       </div>
-      <div class="cards-3" data-toggle-pane="new">
-        <div class="card-plain"><span class="num">01 · 2 min</span><h3>Create your workspace</h3><p>Name your company, invite your team. That’s it.</p></div>
-        <div class="card-plain"><span class="num">02 · 10 min</span><h3>Add your first deals</h3><p>Type in the five deals you’re working on now. The pipeline does the rest.</p></div>
-        <div class="card-plain"><span class="num">03 · daily</span><h3>Open the overview</h3><p>Every morning: what’s due, what’s stuck, what moved. No more guessing.</p></div>
+      {Object.entries(starts).map(([k, steps], idx) => (
+        <ol class="path" data-toggle-pane={k} hidden={idx !== 0}>
+          {steps.map(([t, h, p], i) => (
+            <li class="path__step" style={`--i:${i}`}>
+              <span class="path__dot" aria-hidden="true">{i + 1}</span>
+              <span class="mono path__t">{t}</span>
+              <h3>{h}</h3>
+              <p>{p}</p>
+            </li>
+          ))}
+        </ol>
+      ))}
+    </div>
+  </section>
+
+  {/* Why free */}
+  <section class="sec paper paper--lilac" data-tone="light">
+    <div class="wrap split">
+      <div>
+        <span class="mono step"><b>04</b> Why it’s free</span>
+        <h2 class="h2" style="margin-top:20px" data-reveal>Fair question.<br /><span class="hl">Straight answer.</span></h2>
       </div>
-      <div class="cards-3" data-toggle-pane="sheets" hidden>
-        <div class="card-plain"><span class="num">01 · 5 min</span><h3>Import your sheet</h3><p>Upload the CSV. Map the columns once. Your contacts are in.</p></div>
-        <div class="card-plain"><span class="num">02 · 15 min</span><h3>Turn rows into deals</h3><p>That “status” column becomes real pipeline stages with totals.</p></div>
-        <div class="card-plain"><span class="num">03 · forever</span><h3>Stop sharing the file</h3><p>One live source of truth, with who changed what and when.</p></div>
-      </div>
-      <div class="cards-3" data-toggle-pane="switch" hidden>
-        <div class="card-plain"><span class="num">01 · 10 min</span><h3>Export from your CRM</h3><p>HubSpot, Pipedrive and most CRMs export contacts and deals to CSV.</p></div>
-        <div class="card-plain"><span class="num">02 · 15 min</span><h3>Import and check</h3><p>We map the common fields for you. Duplicates are flagged, not multiplied.</p></div>
-        <div class="card-plain"><span class="num">03 · next invoice</span><h3>Cancel the subscription</h3><p>Keep the money. Or ask us to migrate everything for you during an audit.</p></div>
+      <div class="why" data-reveal style="--d:80ms">
+        <p class="lead"><strong>Every business should start with proper software</strong>, not a spreadsheet that slowly becomes the system.</p>
+        <p class="body">We earn our living building custom systems. The free CRM is how many businesses first see how we build. Some use it for years and never need more. Others want automations or a CRM shaped around their process, and that’s when they call us.</p>
+        <ul class="checks">
+          <li><span><b>No time limit.</b> This isn’t a trial in disguise.</span></li>
+          <li><span><b>No card required.</b> Ever.</span></li>
+          <li><span><b>No ads, no data selling.</b> Export anytime.</span></li>
+        </ul>
       </div>
     </div>
   </section>
 
-  {/* ---------- Why free (paper) ---------- */}
-  <section class="section paper">
+  {/* Included */}
+  <section class="sec paper" data-tone="light">
     <div class="wrap">
-      <div class="split">
+      <div class="shead">
         <div>
-          <div class="fig" data-reveal><b>FIG. 03</b> Why it’s free</div>
-          <h2 class="h2" style="margin-top:28px" data-reveal>Fair question.<br /><span class="hl">Straight answer.</span></h2>
-        </div>
-        <div class="why" data-reveal style="--d:80ms">
-          <p class="lead"><strong>We believe every business should start with proper software</strong>, not a spreadsheet that
-            slowly becomes the system. Subscriptions per seat make that harder than it needs to be.</p>
-          <p class="body">We earn our living building custom systems. A free CRM is how many businesses first see how we build: it’s fast, clean, and it works.
-            Some teams will use it for years and never need more. Others will want automations, integrations or a CRM shaped around their process,
-            and that’s when they call us. Both are good outcomes.</p>
-          <ul class="checks">
-            <li><span><b>No time limit.</b> This isn’t a trial in disguise.</span></li>
-            <li><span><b>No card required.</b> Ever.</span></li>
-            <li><span><b>No ads, no data selling.</b> Your data is yours, and exportable anytime.</span></li>
-          </ul>
+          <span class="mono step"><b>05</b> What you get</span>
+          <h2 class="h2" data-reveal>Free means <span class="hl">all of this.</span></h2>
         </div>
       </div>
-    </div>
-  </section>
-
-  {/* ---------- Included / bridge ---------- */}
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="fig" data-reveal><b>FIG. 04</b> What you get</div>
-        <h2 class="h2" data-reveal>Free means<br />all of this.</h2>
-      </div>
-      <div class="incl">
-        <div class="incl__col" data-reveal>
+      <div class="incl2">
+        <div class="incl2__col" data-reveal>
           <h3 class="mono">In the free CRM</h3>
-          <ul class="checks">
-            <li><span><b>Contacts & companies</b> with full history</span></li>
-            <li><span><b>Deals & pipeline</b> with stage totals</span></li>
-            <li><span><b>Tasks, reminders & follow-ups</b></span></li>
-            <li><span><b>Projects</b> for work after the deal is won</span></li>
-            <li><span><b>Business overview</b> dashboard</span></li>
-            <li><span><b>Team workspace</b> with shared access</span></li>
-            <li><span><b>CSV import & export</b></span></li>
+          <ul class="incl2__grid">
+            {['Contacts & companies', 'Deals & pipeline', 'Tasks & reminders', 'Projects after the win', 'Business overview', 'Team workspace', 'CSV import & export'].map((x, i) => (
+              <li style={`--i:${i}`}><span aria-hidden="true">✓</span>{x}</li>
+            ))}
           </ul>
         </div>
-        <div class="incl__col incl__col--studio" data-reveal style="--d:80ms">
+        <div class="incl2__col dark-card" data-reveal style="--d:80ms">
           <h3 class="mono">When you need more, the studio builds it</h3>
           <ul class="checks">
             <li><span>Automations: invoices, onboarding, reporting</span></li>
@@ -193,17 +198,17 @@ const faq = [
             <li><span>AI agents for support, research and outreach</span></li>
             <li><span>Custom objects, fields and portals</span></li>
           </ul>
-          <a href="/solutions/custom-crm" class="btn btn--ghost" style="margin-top:28px">See custom CRM systems <span class="arr">→</span></a>
+          <a href="/solutions/custom-crm" class="btn btn--ghost">See custom CRM systems <span class="arr">→</span></a>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="sec paper paper--lilac" data-tone="light">
     <div class="wrap split">
       <div>
-        <div class="fig" data-reveal><b>FIG. 05</b> Questions</div>
-        <h2 class="h2" style="margin-top:28px" data-reveal>Before<br />you start.</h2>
+        <span class="mono step"><b>06</b> Questions</span>
+        <h2 class="h2" style="margin-top:20px" data-reveal>Before <span class="hl">you start.</span></h2>
       </div>
       <div data-reveal style="--d:80ms"><FAQ items={faq} /></div>
     </div>

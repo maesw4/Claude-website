@@ -1,4 +1,5 @@
 ---
+// Closing section on every inner page: dark, with lilac lines converging on the message.
 import { links } from '../data/site.js';
 const {
   variant = 'audit', // 'audit' | 'crm' | 'both'
@@ -6,11 +7,18 @@ const {
   lead = 'Book a free 30-minute audit. We’ll map where your hours go and show you exactly what we’d build first, whether or not you hire us.',
 } = Astro.props;
 ---
-<section class="section cta glow">
-  <div class="wrap cta__inner">
+<section class="end end--cta">
+  <div class="end__glow" aria-hidden="true"></div>
+  <svg class="end__lines" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    {Array.from({ length: 13 }, (_, i) => {
+      const y = 24 + i * 46;
+      return <path d={`M-20 ${y} C 380 ${y}, 470 300, 600 300 S 820 ${600 - y}, 1220 ${600 - y}`} pathLength="1" style={`--i:${i}`} />;
+    })}
+  </svg>
+  <div class="wrap end__inner">
     <span class="eyebrow" data-reveal>{variant === 'crm' ? 'Free forever' : 'Free audit'}</span>
     <h2 class="h1" data-reveal style="--d:60ms">{title[0]}<br /><span class="hl">{title[1]}</span></h2>
-    <p class="lead" data-reveal style="--d:120ms">{lead}</p>
+    <p class="lead end__lead" data-reveal style="--d:120ms">{lead}</p>
     <div class="btn-row" data-reveal style="--d:180ms">
       {variant !== 'crm' && <a href="/audit" class="btn btn--primary btn--lg">Book a free audit <span class="arr">→</span></a>}
       {variant === 'crm' && <a href={links.crmSignup} class="btn btn--primary btn--lg" rel="noopener">Start free <span class="arr">→</span></a>}

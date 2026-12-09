@@ -17,6 +17,7 @@
   --lilac: #d5c3f3;
   --lilac-2: #e6dbf8;
   --lilac-deep: #8b6fd1;
+  --accent: #d5c3f3;
   --lilac-a10: rgba(213, 195, 243, 0.1);
   --lilac-a20: rgba(213, 195, 243, 0.2);
   --green: #8fe3b0;
@@ -104,9 +105,12 @@ ul, ol { padding: 0; list-style: none; }
 .section--flush-top { padding-top: 0; }
 
 .paper {
-  background: var(--white);
+  background: #fff;
   color: #0b0b0c;
   --head: #000;
+  --white: #0b0b0c;
+  --accent: #7a5cc9;
+  --lilac-a10: rgba(139, 111, 209, 0.1);
   --ink-1: #f6f3fb;
   --ink-2: #fff;
   --ink-3: #ece6f6;
@@ -119,6 +123,32 @@ ul, ol { padding: 0; list-style: none; }
   color-scheme: light;
 }
 .paper + .section, .section + .paper, .paper + .paper { border-top: 0; }
+/* Always-dark islands inside light sections (app mocks, terminals, dark cards) */
+.tone-dark,
+.paper .appw, .paper .term, .paper .runlog, .paper .shipped, .paper .dark-card {
+  --white: #fff;
+  --head: #fff;
+  --accent: #d5c3f3;
+  --ink-1: #0a0a0b; --ink-2: #121214; --ink-3: #1a1a1d;
+  --text-1: rgba(255, 255, 255, 0.92);
+  --text-2: rgba(255, 255, 255, 0.64);
+  --text-3: rgba(255, 255, 255, 0.42);
+  --line: rgba(255, 255, 255, 0.08);
+  --line-2: rgba(255, 255, 255, 0.14);
+  --line-3: rgba(255, 255, 255, 0.22);
+  --lilac-a10: rgba(213, 195, 243, 0.1);
+  color-scheme: dark;
+}
+.tone-dark { background: #000; color: var(--text-1); }
+.paper .dark-card { background: #0b0b0c; color: var(--text-1); }
+.paper .dark-card .btn--primary { --bg: var(--lilac); --fg: #000; --bd: var(--lilac); }
+.paper .dark-card .btn--white { --bg: #fff; --fg: #000; --bd: #fff; }
+.paper .dark-card .btn--ghost { --fg: #fff; --bd: rgba(255,255,255,.22); }
+.paper .dark-card .hl { color: var(--lilac); }
+.paper .dark-card .tag--lilac { color: var(--lilac); border-color: rgba(213,195,243,.35); background: var(--lilac-a10); }
+.paper .btn--white { --bg: #000; --fg: #fff; --bd: #000; }
+.paper .btn--white:hover { --bg: var(--lilac-deep); --bd: var(--lilac-deep); }
+
 /* Soft lilac tone: same light tokens, tinted ground */
 .paper--lilac { background: linear-gradient(180deg, #f3edfc 0%, #ebe2f9 100%); }
 

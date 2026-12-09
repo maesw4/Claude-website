@@ -1,12 +1,13 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
 import RunLog from '../../components/RunLog.astro';
 import FAQ from '../../components/FAQ.astro';
 import CaseCard from '../../components/CaseCard.astro';
 import CTA from '../../components/CTA.astro';
+import FilmGrow from '../../components/FilmGrow.astro';
 import { solutions, categories } from '../../data/solutions.js';
 import { caseById, cases } from '../../data/cases.js';
-import Film from '../../components/Film.astro';
 import { videos } from '../../data/videos.js';
 
 export function getStaticPaths() {
@@ -20,74 +21,60 @@ const c = caseById[s.caseId];
 const caseIndex = cases.findIndex((x) => x.id === s.caseId);
 const idx = solutions.indexOf(s);
 const related = [1, 2, 3].map((k) => solutions[(idx + k) % solutions.length]);
+let n = 0;
+const num = () => String(++n).padStart(2, '0');
 ---
 <Base title={s.name} description={`${s.name}: ${s.short} Engineered by AutoFlow Studio.`}>
-  <section class="phero glow">
-    <div class="wrap">
-      <div class="fig phero__fig" data-reveal>
-        <a href="/solutions" class="crumb">Solutions</a> / <b>{s.name}</b>
-      </div>
-      <span class="eyebrow" data-reveal>{cat.name}</span>
-      <h1 class="h1 phero__title" style="margin-top:24px; max-width:18ch" data-reveal>
-        <span class="phero__line">{s.headline[0]}</span>
-        <span class="phero__line hl">{s.headline[1]}</span>
-      </h1>
-      <p class="lead phero__lead" data-reveal style="--d:80ms">{s.lead}</p>
-      <div class="btn-row" style="margin-top:36px; --d:140ms" data-reveal>
-        <a href="/audit" class="btn btn--primary btn--lg">Book a free audit <span class="arr">→</span></a>
-        <a href="#proof" class="btn btn--ghost btn--lg">See the results</a>
-      </div>
-      <dl class="meta" data-reveal style="--d:180ms">
-        <div><dt class="mono">Timeline</dt><dd>{s.timeline}</dd></div>
-        <div><dt class="mono">Typical stack</dt><dd>{s.stack.join(' · ')}</dd></div>
-        <div><dt class="mono">Ownership</dt><dd>Your code, your data, your repo</dd></div>
-      </dl>
+  <PageHero crumb={['Solutions', '/solutions', s.name]} eyebrow={cat.name} title={s.headline} lead={s.lead}>
+    <div class="btn-row">
+      <a href="/audit" class="btn btn--primary btn--lg">Book a free audit <span class="arr">→</span></a>
+      <a href="#proof" class="btn btn--ghost btn--lg">See the results</a>
     </div>
-  </section>
-
-  {/* Problem + run log */}
-  {s.video && (
-    <section class="section section--tight">
-      <div class="wrap people">
-        <div>
-          <div class="fig" data-reveal><b>ON CAMERA</b> {videos[s.video].kicker}</div>
-          <h2 class="h3" style="margin-top:28px" data-reveal>{videos[s.video].title}.</h2>
-          <p class="lead" style="margin-top:20px" data-reveal>A trigger, a few steps, done. Every time, without anyone touching it. Here’s how it works, in plain words.</p>
-        </div>
-        <Film id={s.video} caption={false} />
+    <Fragment slot="visual">
+      <div class="ph__run">
+        <span class="mono ph__runlabel">What it looks like running</span>
+        <RunLog title={s.run.title} steps={s.run.steps} done={s.run.done} />
       </div>
-    </section>
-  )}
+    </Fragment>
+    <Fragment slot="after">
+      <div class="wrap">
+        <dl class="meta" data-reveal style="--d:200ms">
+          <div><dt class="mono">Timeline</dt><dd>{s.timeline}</dd></div>
+          <div><dt class="mono">Typical stack</dt><dd>{s.stack.join(' · ')}</dd></div>
+          <div><dt class="mono">Ownership</dt><dd>Your code, your data, your repo</dd></div>
+        </dl>
+      </div>
+    </Fragment>
+  </PageHero>
 
-  <section class="section">
+  {s.video && <FilmGrow id={s.video} title={[`${videos[s.video].title}.`, 'Explained in plain words.']} />}
+
+  {/* Problem */}
+  <section class="sec paper" data-tone="light">
     <div class="wrap">
-      <div class="duo">
+      <div class="shead">
         <div>
-          <div class="fig" data-reveal><b>FIG. 01</b> The problem</div>
-          <h2 class="h3" style="margin:28px 0 28px" data-reveal>{s.problem.title}</h2>
-          <ul class="pains">
-            {s.problem.points.map((p, i) => (
-              <li data-reveal style={`--d:${i * 70}ms`}><span class="mono">{String(i + 1).padStart(2, '0')}</span><p>{p}</p></li>
-            ))}
-          </ul>
-        </div>
-        <div data-reveal style="--d:120ms">
-          <div class="fig" style="margin-bottom:28px"><b>FIG. 02</b> What it looks like running</div>
-          <RunLog title={s.run.title} steps={s.run.steps} done={s.run.done} />
+          <span class="mono step"><b>{num()}</b> The problem</span>
+          <h2 class="h-ed" data-reveal>{s.problem.title}</h2>
         </div>
       </div>
+      <ol class="pgrid">
+        {s.problem.points.map((p, i) => (
+          <li data-reveal style={`--d:${i * 70}ms`}><span class="mono">{String(i + 1).padStart(2, '0')}</span><p>{p}</p></li>
+        ))}
+      </ol>
     </div>
   </section>
 
   {s.jobs && (
-    <section class="section">
+    <section class="sec paper paper--lilac" data-tone="light">
       <div class="wrap">
-        <div class="section-head section-head--split">
+        <div class="shead">
           <div>
-            <div class="fig" data-reveal><b>FIG. 03</b> Job descriptions</div>
-            <h2 class="h2" data-reveal>Every agent gets<br />a job description.</h2>
+            <span class="mono step"><b>{num()}</b> Job descriptions</span>
+            <h2 class="h2" data-reveal>Every agent gets <span class="hl">a job description.</span></h2>
           </div>
-          <p class="lead" data-reveal style="--d:80ms">Before we build an agent, we write down exactly what it does, where it works and what it must ask you first. Like hiring, minus the onboarding.</p>
+          <p class="lead" data-reveal style="--d:80ms">What it does, where it works and what it must ask you first. Like hiring, minus the onboarding.</p>
         </div>
         <div class="cards-3">
           {s.jobs.map((j, i) => (
@@ -102,7 +89,7 @@ const related = [1, 2, 3].map((k) => solutions[(idx + k) % solutions.length]);
             </article>
           ))}
         </div>
-        <div class="guard" data-reveal>
+        <div class="guard dark-card" data-reveal>
           <div class="guard__head"><span class="mono">Permissions · support agent</span><span class="mono small">You set these. You can change them anytime.</span></div>
           {s.guardrails.map(([action, level]) => (
             <div class="guard__row"><span>{action}</span><span class:list={['guard__lvl', `is-${level.toLowerCase().replace(' ', '-')}`]}>{level}</span></div>
@@ -113,34 +100,34 @@ const related = [1, 2, 3].map((k) => solutions[(idx + k) % solutions.length]);
   )}
 
   {/* How we build it */}
-  <section class="section">
+  <section class="sec tone-dark">
     <div class="wrap">
-      <div class="section-head section-head--split">
+      <div class="shead">
         <div>
-          <div class="fig" data-reveal><b>FIG. {s.jobs ? '04' : '03'}</b> How we build it</div>
-          <h2 class="h2" data-reveal>Engineered,<br />not assembled.</h2>
+          <span class="mono step"><b>{num()}</b> How we build it</span>
+          <h2 class="h2" data-reveal>Engineered, <span class="hl">not assembled.</span></h2>
         </div>
-        <p class="lead" data-reveal style="--d:80ms">The same discipline on every project: understand first, prove it with a prototype, ship in increments, keep it observable.</p>
+        <p class="lead" data-reveal style="--d:80ms">Understand first, prove it with a prototype, ship in increments, keep it observable.</p>
       </div>
-      <div class="cards-4">
+      <ol class="path path--4" data-reveal>
         {s.how.map((h, i) => (
-          <div class="card-plain" data-reveal style={`--d:${i * 70}ms`}>
-            <span class="num">{String(i + 1).padStart(2, '0')}</span>
+          <li class="path__step" style={`--i:${i}`}>
+            <span class="path__dot" aria-hidden="true">{i + 1}</span>
             <h3>{h.title}</h3>
             <p>{h.body}</p>
-          </div>
+          </li>
         ))}
-      </div>
+      </ol>
     </div>
   </section>
 
   {/* Proof */}
-  <section class="section paper" id="proof">
+  <section class="sec paper" id="proof" data-tone="light">
     <div class="wrap">
-      <div class="section-head section-head--split">
+      <div class="shead">
         <div>
-          <div class="fig" data-reveal><b>FIG. {s.jobs ? '05' : '04'}</b> Proof</div>
-          <h2 class="h2" data-reveal>Built before.<br />Measured after.</h2>
+          <span class="mono step"><b>{num()}</b> Proof</span>
+          <h2 class="h2" data-reveal>Built before. <span class="hl">Measured after.</span></h2>
         </div>
         <a href="/work" class="link-arrow" data-reveal style="justify-self:start">All case studies <span class="arr">→</span></a>
       </div>
@@ -148,19 +135,16 @@ const related = [1, 2, 3].map((k) => solutions[(idx + k) % solutions.length]);
     </div>
   </section>
 
-  <section class="section">
+  <section class="sec paper paper--lilac" data-tone="light">
     <div class="wrap split">
       <div>
-        <div class="fig" data-reveal><b>FAQ</b> {s.name}</div>
-        <h2 class="h2" style="margin-top:28px" data-reveal>Good<br />questions.</h2>
+        <span class="mono step"><b>{num()}</b> FAQ</span>
+        <h2 class="h2" style="margin-top:20px" data-reveal>Good <span class="hl">questions.</span></h2>
       </div>
       <div data-reveal style="--d:80ms"><FAQ items={s.faq} /></div>
     </div>
-  </section>
-
-  <section class="section section--tight">
-    <div class="wrap">
-      <div class="fig" style="margin-bottom:28px" data-reveal><b>Related</b> Often built together</div>
+    <div class="wrap rel">
+      <span class="mono step">Often built together</span>
       <div class="related">
         {related.map((r, i) => (
           <a href={`/solutions/${r.slug}`} class="related__item" data-reveal style={`--d:${i * 70}ms`}>

@@ -1,0 +1,28 @@
+---
+// Animated run of a workflow: nodes light up in turn, a packet travels the rail, the log shows each step.
+// steps: [{ k, t, d }]
+const { steps = [], tag = 'Example run' } = Astro.props;
+---
+<div class="run" data-flow data-reveal style={`--cols:${steps.length}`}>
+  <div class="run__track">
+    <div class="run__rail" aria-hidden="true"><i></i></div>
+    <span class="run__packet" aria-hidden="true"></span>
+    {steps.map((p, i) => (
+      <button type="button" class="run__node" data-i={i} aria-pressed={i === 0 ? 'true' : 'false'}>
+        <span class="run__dot" aria-hidden="true"></span>
+        <span class="mono run__n">{String(i + 1).padStart(2, '0')}</span>
+        <span class="run__k">{p.k}</span>
+      </button>
+    ))}
+  </div>
+  <div class="run__log">
+    <span class="mono run__tag">{tag}</span>
+    <div class="run__lines">
+      {steps.map((p, i) => (
+        <p class:list={['run__line', { 'is-on': i === 0 }]} data-line={i}>
+          {p.t && <span class="mono">{p.t}</span>}<b>{p.k}</b><span>{p.d}</span>
+        </p>
+      ))}
+    </div>
+  </div>
+</div>

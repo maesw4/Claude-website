@@ -13,10 +13,10 @@ const faq = [
 ];
 ---
 <Base title="Book a free audit" description="Book a free 30-minute automation audit with AutoFlow Studio. Get a written roadmap of what to automate first, what it saves and what it costs.">
-  <section class="phero audit-hero glow">
+  <section class="phero audit-hero paper paper--lilac" data-tone="light">
     <div class="wrap audit">
       <div class="audit__intro">
-        <div class="fig" data-reveal><b>FIG. 00</b> Free audit</div>
+        <span class="mono step" data-reveal><b>00</b> Free audit</span>
         <h1 class="h2" style="margin-top:32px" data-reveal>Show us the<br />busywork. <span class="hl">We’ll show you the system.</span></h1>
         <p class="lead" style="margin-top:28px; --d:80ms" data-reveal>Thirty minutes with the engineers who’d build it. You leave with a written roadmap: what to automate first, what it saves and what it costs.</p>
 
@@ -98,11 +98,11 @@ const faq = [
     </div>
   </section>
 
-  <section class="section">
+  <section class="sec paper" data-tone="light">
     <div class="wrap split">
       <div>
-        <div class="fig" data-reveal><b>FAQ</b> The audit</div>
-        <h2 class="h2" style="margin-top:28px" data-reveal>Before<br />you book.</h2>
+        <span class="mono step"><b>FAQ</b> The audit</span>
+        <h2 class="h2" style="margin-top:20px" data-reveal>Before <span class="hl">you book.</span></h2>
       </div>
       <div data-reveal style="--d:80ms"><FAQ items={faq} /></div>
     </div>

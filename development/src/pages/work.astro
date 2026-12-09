@@ -9,22 +9,31 @@ import { cases } from '../data/cases.js';
 ---
 <Base title="Work" description="Case studies: custom CRMs, lead engines, AI support agents and custom software built by AutoFlow Studio, with measured results.">
   <PageHero
-    fig={['FIG. 00', 'Work']}
+    fig={['00', 'Work']}
     title={['Systems in production.', 'Results on the books.']}
     lead="Five recent builds, from AI support agents to a real-time logistics CRM. Each one measured in hours saved, euros saved or revenue added."
   />
 
-  <section class="section section--flush-top">
-    <div class="wrap"><Metrics /></div>
+  {/* Numbers */}
+  <section class="sec tone-dark wnums">
+    <div class="wrap">
+      <span class="mono step"><b>01</b> In numbers</span>
+      <div class="wnums__wall"><Metrics /></div>
+    </div>
   </section>
 
-  <ClientStory linkCase={false} />
+  <div class="paper" data-tone="light">
+    <ClientStory linkCase={false} />
+  </div>
 
-  <section class="section">
+  <section class="sec paper paper--lilac" data-tone="light">
     <div class="wrap">
-      <div class="section-head">
-        <div class="fig" data-reveal><b>FIG. 01</b> Case studies</div>
-        <h2 class="h2" data-reveal>The work.</h2>
+      <div class="shead">
+        <div>
+          <span class="mono step"><b>02</b> Case studies</span>
+          <h2 class="h2" data-reveal>The work.</h2>
+        </div>
+        <p class="lead" data-reveal style="--d:80ms">Clients other than Homemade are anonymised, as in our published portfolio. The numbers are theirs.</p>
       </div>
       <div class="cases">
         {cases.map((c, i) => <CaseCard c={c} index={i} big={i === 0} />)}

@@ -210,15 +210,15 @@
 .ap__head .h2 { margin-top: 20px; }
 .ap__film .film__cap { margin-top: 10px; }
 .run { position: relative; margin-top: clamp(56px, 7vw, 96px); --at: 0; }
-.run__track { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
-.run__rail { position: absolute; left: calc(100% / 12); right: calc(100% / 12); top: 27px; height: 2px; background: rgba(255, 255, 255, 0.1); }
+.run__track { position: relative; display: grid; grid-template-columns: repeat(var(--cols, 6), minmax(0, 1fr)); }
+.run__rail { position: absolute; left: calc(50% / var(--cols, 6)); right: calc(50% / var(--cols, 6)); top: 27px; height: 2px; background: rgba(255, 255, 255, 0.1); }
 .run__rail i {
-  position: absolute; inset: 0; transform-origin: left; transform: scaleX(calc(var(--at) / 5));
+  position: absolute; inset: 0; transform-origin: left; transform: scaleX(calc(var(--at) / (var(--cols, 6) - 1)));
   background: linear-gradient(90deg, var(--lilac-deep), var(--lilac)); box-shadow: 0 0 16px rgba(213, 195, 243, 0.7);
   transition: transform .9s var(--ease);
 }
 .run__packet {
-  position: absolute; top: 21px; left: calc((var(--at) + 0.5) * 100% / 6 - 7px); width: 14px; height: 14px; border-radius: 50%;
+  position: absolute; top: 21px; left: calc((var(--at) + 0.5) * 100% / var(--cols, 6) - 7px); width: 14px; height: 14px; border-radius: 50%;
   background: #fff; box-shadow: 0 0 0 5px rgba(213, 195, 243, 0.35), 0 0 30px 6px rgba(213, 195, 243, 0.8);
   transition: left .9s var(--ease); z-index: 2;
 }
@@ -262,7 +262,7 @@
   .ap__head { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .run__track { grid-template-columns: minmax(0, 1fr); gap: 14px; padding-left: 4px; }
   .run__rail { left: 31px; right: auto; top: 28px; bottom: 28px; width: 2px; height: auto; }
-  .run__rail i { transform-origin: top; transform: scaleY(calc(var(--at) / 5)); }
+  .run__rail i { transform-origin: top; transform: scaleY(calc(var(--at) / (var(--cols, 6) - 1))); }
   .run__packet { display: none; }
   .run__node { grid-template-columns: 56px auto 1fr; justify-items: start; align-items: center; gap: 14px; text-align: left; }
   .run__n { margin: 0; }

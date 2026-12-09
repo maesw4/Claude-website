@@ -6,11 +6,13 @@ import Film from '../components/Film.astro';
 import Team from '../components/Team.astro';
 import CrmDemo from '../components/CrmDemo.astro';
 import Logo from '../components/Logo.astro';
+import FilmGrow from '../components/FilmGrow.astro';
+import WorkflowRun from '../components/WorkflowRun.astro';
+import HowItWorks from '../components/HowItWorks.astro';
 import { solutions, categories } from '../data/solutions.js';
-import { links, process } from '../data/site.js';
+import { links } from '../data/site.js';
 import { videos, people } from '../data/videos.js';
 import { caseById } from '../data/cases.js';
-import '../styles/home.css';
 
 const bySlug = Object.fromEntries(solutions.map((x) => [x.slug, x]));
 const capLinks = {
@@ -97,21 +99,7 @@ const homemade = caseById.homemade;
   </section>
 
   {/* ============ 2 · FILM (light → dark, grows on scroll) ============ */}
-  <section class="fx" data-fx data-tone="light" aria-labelledby="fx-title">
-    <div class="fx__sticky">
-      <div class="wrap fx__head">
-        <h2 class="h-ed" id="fx-title">
-          Your business might be worth millions.<br /><span class="fx__dim">It’s run by a spreadsheet.</span>
-        </h2>
-        <span class="mono fx__kick">0:24 · watch with sound</span>
-      </div>
-      <div class="fx__stage">
-        <div class="fx__frame">
-          <Film id="manual" variant="hero" caption={false} />
-        </div>
-      </div>
-    </div>
-  </section>
+  <FilmGrow id="manual" title={['Your business might be worth millions.', 'It’s run by a spreadsheet.']} kick="0:24 · watch with sound" />
 
   {/* ============ 3 · PROBLEM → CONNECTED (light, scroll story) ============ */}
   <section class="pb paper" data-pb data-tone="light" aria-labelledby="pb-title">
@@ -170,29 +158,7 @@ const homemade = caseById.homemade;
         </div>
       </div>
 
-      <div class="run" data-flow data-reveal>
-        <div class="run__track">
-          <div class="run__rail" aria-hidden="true"><i></i></div>
-          <span class="run__packet" aria-hidden="true"></span>
-          {pipeline.map((p, i) => (
-            <button type="button" class="run__node" data-i={i} aria-pressed={i === 0 ? 'true' : 'false'}>
-              <span class="run__dot" aria-hidden="true"></span>
-              <span class="mono run__n">{String(i + 1).padStart(2, '0')}</span>
-              <span class="run__k">{p.k}</span>
-            </button>
-          ))}
-        </div>
-        <div class="run__log">
-          <span class="mono run__tag">Example run · lead-flow</span>
-          <div class="run__lines">
-            {pipeline.map((p, i) => (
-              <p class:list={['run__line', { 'is-on': i === 0 }]} data-line={i}>
-                <span class="mono">{p.t}</span><b>{p.k}</b><span>{p.d}</span>
-              </p>
-            ))}
-          </div>
-        </div>
-      </div>
+      <WorkflowRun steps={pipeline} tag="Example run · lead-flow" />
 
       <ul class="ap__principles">
         <li data-reveal><b>Versioned code</b><span>Tests, retries, error handling.</span></li>
@@ -344,32 +310,7 @@ const homemade = caseById.homemade;
   </section>
 
   {/* ============ 7 · HOW IT WORKS (dark, horizontal on scroll) ============ */}
-  <section class="hw" data-hw aria-labelledby="hw-title">
-    <div class="hw__sticky">
-      <div class="wrap hw__head">
-        <div>
-          <span class="mono step"><b>05</b> How it works</span>
-          <h2 class="h2" id="hw-title">From mess <span class="hl">to flow.</span></h2>
-        </div>
-        <div class="hw__rail" aria-hidden="true">
-          <i><b></b></i>
-          {process.map((p, i) => <span style={`--i:${i}`}>{p.key}</span>)}
-        </div>
-      </div>
-      <div class="hw__viewport">
-        <ol class="hw__track">
-          {process.map((p, i) => (
-            <li class="hw__card" style={`--i:${i}`}>
-              <span class="hw__num">{String(i + 1).padStart(2, '0')}</span>
-              <h3 class="h3">{p.key}</h3>
-              <p>{p.body}</p>
-              <span class="mono hw__out">→ {p.out}</span>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </div>
-  </section>
+  <HowItWorks />
 
   {/* ============ 8 · PROOF (light, editorial) ============ */}
   <section class="pr paper" data-tone="light" aria-labelledby="pr-title">
@@ -444,7 +385,4 @@ const homemade = caseById.homemade;
     </div>
   </section>
 
-  <script>
-    import '../scripts/home.js';
-  </script>
 </Base>

@@ -1,0 +1,23 @@
+---
+// A film that grows from a framed card to full width while the page dims to "cinema", then lifts back to light.
+import Film from './Film.astro';
+import { videos } from '../data/videos.js';
+const { id, title = [], kick } = Astro.props;
+const v = videos[id];
+const uid = `fx-${id}`;
+---
+<section class="fx" data-fx data-tone="light" aria-labelledby={uid}>
+  <div class="fx__sticky">
+    <div class="wrap fx__head">
+      <h2 class="h-ed" id={uid}>
+        {title[0] ?? v.title}{title[1] && <><br /><span class="fx__dim">{title[1]}</span></>}
+      </h2>
+      <span class="mono fx__kick">{kick ?? `${v.duration} · watch with sound`}</span>
+    </div>
+    <div class="fx__stage">
+      <div class="fx__frame">
+        <Film id={id} variant="hero" caption={false} />
+      </div>
+    </div>
+  </div>
+</section>

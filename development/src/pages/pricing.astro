@@ -15,18 +15,18 @@ const faq = [
 ---
 <Base title="Pricing" description="The AutoFlow CRM is free. Custom systems are quoted at a fixed price after a free audit. Here’s exactly how it works.">
   <PageHero
-    fig={['FIG. 00', 'Pricing']}
+    fig={['00', 'Pricing']}
     title={['Free where it can be.', 'Fixed where it can’t.']}
     lead="No per-seat tax, no hourly surprises. The CRM costs nothing, and custom work is quoted at a fixed price before we start."
   />
 
-  <section class="section section--flush-top">
+  <section class="sec paper plans-sec" data-tone="light">
     <div class="wrap">
       <div class="plans">
         <div class="plan plan--free" data-reveal>
           <div class="plan__top"><span class="tag tag--lilac">Product</span><span class="mono small">For every business</span></div>
           <h2 class="plan__name">AutoFlow CRM</h2>
-          <div class="plan__price"><b>€0</b><span>forever<br />whole team</span></div>
+          <div class="plan__price"><b data-count>€0</b><span>forever<br />whole team</span></div>
           <p class="body">Proper software from day one. Contacts, deals, pipeline, tasks and your business overview.</p>
           <ul class="checks">
             <li><span>Contacts, companies & deals</span></li>
@@ -42,7 +42,7 @@ const faq = [
           </div>
         </div>
 
-        <div class="plan" data-reveal style="--d:80ms">
+        <div class="plan dark-card" data-reveal style="--d:80ms">
           <div class="plan__top"><span class="tag">Studio</span><span class="mono small">For specific problems</span></div>
           <h2 class="plan__name">Custom systems</h2>
           <div class="plan__price"><b>Fixed</b><span>quote after<br />free audit</span></div>
@@ -61,12 +61,12 @@ const faq = [
     </div>
   </section>
 
-  <section class="section paper">
+  <section class="sec tone-dark">
     <div class="wrap">
-      <div class="section-head section-head--split">
+      <div class="shead">
         <div>
-          <div class="fig" data-reveal><b>FIG. 01</b> Compare</div>
-          <h2 class="h2" data-reveal>The real cost of<br />“cheap” software.</h2>
+          <span class="mono step"><b>01</b> Compare</span>
+          <h2 class="h2" data-reveal>The real cost of <span class="hl">“cheap” software.</span></h2>
         </div>
         <p class="lead" data-reveal style="--d:80ms">Per-seat CRMs and per-task automation platforms look cheap at the start. Here’s how the models compare as you grow.</p>
       </div>
@@ -85,11 +85,11 @@ const faq = [
     </div>
   </section>
 
-  <section class="section">
+  <section class="sec paper paper--lilac" data-tone="light">
     <div class="wrap split">
       <div>
-        <div class="fig" data-reveal><b>FIG. 02</b> Questions</div>
-        <h2 class="h2" style="margin-top:28px" data-reveal>Money<br />questions.</h2>
+        <span class="mono step"><b>02</b> Questions</span>
+        <h2 class="h2" style="margin-top:20px" data-reveal>Money <span class="hl">questions.</span></h2>
       </div>
       <div data-reveal style="--d:80ms"><FAQ items={faq} /></div>
     </div>
