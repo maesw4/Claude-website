@@ -10,7 +10,7 @@ The lesson: **one idea, executed well, beats a system of clever details.** Good 
 
 ## What the strongest references have in common
 
-Reviewed in a browser today: Stripe Press, Things (Cultured Code), Klim, Pentagram, Locomotive, Studio Freight, Teenage Engineering, Oxide, Linear, Vercel. Lusion, Active Theory and Resn are from memory.
+Opened in a browser for this round: Stripe Press and Things (Cultured Code), opening screens only. Klim, Pentagram, Locomotive, Studio Freight, Teenage Engineering, Oxide, Linear and Vercel were opened for the previous round (see [human-design-research.md](human-design-research.md)) and reused here. Every other site named below, including Lusion, Active Theory, Resn and Height, is from memory.
 
 - **Stripe Press:** each book is shown as a *physical object* in a scene, and the books' titles are set in a horizontal serif ticker. The visual idea *is* the product (books). Nothing else on the page competes.
 - **Things:** an icon, a name, one sentence and one link. It is confident enough to be nearly empty, because the product is the story and you reach it by scrolling.
