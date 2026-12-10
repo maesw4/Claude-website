@@ -5,11 +5,8 @@ const { label = 'Built on the models and platforms we trust' } = Astro.props;
 <div class="stack">
   <div class="wrap stack__inner">
     <span class="mono stack__label">{label}</span>
-    <div class="stack__track" aria-hidden="true">
-      <div class="stack__row">
-        {[...stack, ...stack].map((s) => <span>{s}</span>)}
-      </div>
-    </div>
-    <p class="sr-only">{stack.join(', ')}</p>
+    <ul class="stack__list">
+      {stack.map((s) => <li>{s}</li>)}
+    </ul>
   </div>
 </div>

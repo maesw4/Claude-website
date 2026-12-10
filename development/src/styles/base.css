@@ -111,9 +111,9 @@ ul, ol { padding: 0; list-style: none; }
   --white: #0b0b0c;
   --accent: #7a5cc9;
   --lilac-a10: rgba(139, 111, 209, 0.1);
-  --ink-1: #f6f3fb;
+  --ink-1: #f5f5f4;
   --ink-2: #fff;
-  --ink-3: #ece6f6;
+  --ink-3: #ebebea;
   --text-1: #0b0b0c;
   --text-2: rgba(0, 0, 0, 0.62);
   --text-3: rgba(0, 0, 0, 0.45);
@@ -150,7 +150,7 @@ ul, ol { padding: 0; list-style: none; }
 .paper .btn--white:hover { --bg: var(--lilac-deep); --bd: var(--lilac-deep); }
 
 /* Soft lilac tone: same light tokens, tinted ground */
-.paper--lilac { background: linear-gradient(180deg, #f3edfc 0%, #ebe2f9 100%); }
+.paper--lilac { background: linear-gradient(180deg, #ffffff 0%, #ffffff 100%); }
 
 .grid-12 {
   display: grid;

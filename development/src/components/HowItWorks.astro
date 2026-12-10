@@ -7,8 +7,8 @@ const { num = '05', title = ['From mess', 'to flow.'] } = Astro.props;
   <div class="hw__sticky">
     <div class="wrap hw__head">
       <div>
-        <span class="mono step"><b>{num}</b> How it works</span>
-        <h2 class="h2" id={`hw-title-${num}`}>{title[0]} <span class="hl">{title[1]}</span></h2>
+        <span class="sx">How it works</span>
+        <h2 class="hx" id={`hw-title-${num}`}>{title[0]} {title[1]} <span class="hx__dim">Five steps, each with something you can hold.</span></h2>
       </div>
       <div class="hw__rail" aria-hidden="true">
         <i><b></b></i>
@@ -19,8 +19,8 @@ const { num = '05', title = ['From mess', 'to flow.'] } = Astro.props;
       <ol class="hw__track">
         {process.map((p, i) => (
           <li class="hw__card" style={`--i:${i}`}>
-            <span class="hw__num">{String(i + 1).padStart(2, '0')}</span>
-            <h3 class="h3">{p.key}</h3>
+            <span class="mono hw__num">{String(i + 1).padStart(2, '0')} / {String(process.length).padStart(2, '0')}</span>
+            <h3 class="hw__k">{p.key}</h3>
             <p>{p.body}</p>
             <span class="mono hw__out">→ {p.out}</span>
           </li>

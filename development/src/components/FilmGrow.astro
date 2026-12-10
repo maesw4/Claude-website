@@ -9,8 +9,8 @@ const uid = `fx-${id}`;
 <section class="fx" data-fx data-tone="light" aria-labelledby={uid}>
   <div class="fx__sticky">
     <div class="wrap fx__head">
-      <h2 class="h-ed" id={uid}>
-        {title[0] ?? v.title}{title[1] && <><br /><span class="fx__dim">{title[1]}</span></>}
+      <h2 class="hx hx--sm" id={uid}>
+        {title[0] ?? v.title}{title[1] && <> <span class="hx__dim">{title[1]}</span></>}
       </h2>
       <span class="mono fx__kick">{kick ?? `${v.duration} · watch with sound`}</span>
     </div>

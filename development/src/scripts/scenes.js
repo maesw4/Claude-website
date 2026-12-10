@@ -1,5 +1,5 @@
-// Homepage motion: scroll-driven scenes, the workflow run, the CRM demo, the capability explorer,
-// and the lazy 3D hero. Vanilla JS; every scene degrades to a readable static layout.
+// Page motion. Rule: something moves only when something happens (a run executes, a task is automated,
+// a balloon is placed). Each plays once and stops. Vanilla JS; every scene degrades to a static layout.
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -12,18 +12,6 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const whenVisible = (el, on, off, threshold = 0.2) => {
   new IntersectionObserver(([e]) => (e.isIntersecting ? on() : off && off()), { threshold }).observe(el);
 };
-
-/* ---------- 3D hero (lazy) ---------- */
-const hero3d = $('[data-hero3d]');
-if (hero3d) {
-  const ok = (() => {
-    try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; }
-  })();
-  if (ok) {
-    const go = () => import('./hero3d.js').then((m) => m.mountHero3D(hero3d)).catch(() => {});
-    'requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 900 }) : setTimeout(go, 200);
-  }
-}
 
 /* ---------- Scroll-driven scenes ---------- */
 const scenes = [];
@@ -58,21 +46,40 @@ $$('[data-fx]').forEach((fx) => {
   });
 });
 
-// Problem: scattered tools snap into a ring around the AutoFlow hub; lines draw, copy flips.
-const pb = $('[data-pb]');
-if (pb && !reduced) {
+// Hero: the spreadsheet imports itself into the CRM (desktop only).
+const xs = $('[data-xs]');
+if (xs) {
+  const wide = matchMedia('(min-width: 961px) and (min-height: 620px)');
+  const rows = $$('.xr--data', xs);
+  const deals = rows.length - 1; // the last row is the broken TOTAL
+  const count = $('[data-xs-count]', xs);
+  const mode = () => xs.classList.toggle('is-scene', wide.matches && !reduced);
+  mode();
+  wide.addEventListener('change', () => { mode(); queue(); });
   scenes.push({
-    el: pb,
+    el: xs,
     set(p) {
-      const e = smooth(0.18, 0.62, p);
-      const l = smooth(0.5, 0.8, p);
-      pb.style.setProperty('--e', e.toFixed(4));
-      pb.style.setProperty('--l', l.toFixed(4));
-      pb.classList.toggle('is-b', e > 0.55);
+      if (!xs.classList.contains('is-scene')) return;
+      let done = 0;
+      rows.forEach((r, i) => {
+        const a = 0.07 + i * 0.045;
+        const q = smooth(a, a + 0.07, p);
+        r.style.setProperty('--q', q.toFixed(3));
+        r.classList.toggle('is-picked', q > 0.01 && q < 0.99);
+        if (i < deals && q > 0.6) done++;
+      });
+      count.textContent = done;
+      const m = smooth(0.04, 0.09, p) * (1 - smooth(0.5, 0.58, p));
+      const sh = smooth(0.46, 0.64, p);
+      const c = smooth(0.52, 0.76, p);
+      xs.style.setProperty('--m', m.toFixed(3));
+      xs.style.setProperty('--s', sh.toFixed(3));
+      xs.style.setProperty('--c', c.toFixed(3));
+      xs.classList.toggle('is-importing', m > 0.02);
+      xs.classList.toggle('is-crm', c > 0.6);
     },
   });
 }
-if (pb && reduced) { pb.style.setProperty('--e', 1); pb.style.setProperty('--l', 1); pb.classList.add('is-b'); }
 
 // How it works: vertical scroll drives a horizontal track of steps.
 $$('[data-hw]').forEach((hw) => {
@@ -115,33 +122,12 @@ $$('[data-hw]').forEach((hw) => {
 });
 queue();
 
-/* ---------- Workflow run (Lead → … → Customer) ---------- */
-$$('[data-flow]').forEach((flow) => {
-  const nodes = $$('.run__node', flow);
-  const lines = $$('.run__line', flow);
-  let i = 0, timer = 0, hold = 0;
-  const set = (n) => {
-    i = n;
-    flow.style.setProperty('--at', i);
-    flow.style.setProperty('--n', nodes.length - 1);
-    nodes.forEach((b, k) => {
-      b.setAttribute('aria-pressed', String(k === i));
-      b.classList.toggle('is-past', k < i);
-    });
-    lines.forEach((l, k) => l.classList.toggle('is-on', k === i));
-  };
-  const tick = () => { if (Date.now() > hold) set((i + 1) % nodes.length); };
-  nodes.forEach((b, k) => b.addEventListener('click', () => { hold = Date.now() + 8000; set(k); }));
-  set(0);
-  if (!reduced) whenVisible(flow, () => { clearInterval(timer); timer = setInterval(tick, 2100); }, () => clearInterval(timer), 0.35);
-});
-
 /* ---------- Capabilities explorer ---------- */
 const cap = $('[data-cap]');
 if (cap) {
   const items = $$('[data-cap-item]', cap);
   const scenesV = $$('[data-scene]', cap);
-  let cur = 0, auto = 0, touched = false;
+  let cur = 0;
   const set = (n) => {
     cur = n;
     items.forEach((it, k) => {
@@ -150,13 +136,11 @@ if (cap) {
     });
     scenesV.forEach((s, k) => s.classList.toggle('is-on', k === n));
   };
-  const stopAuto = () => { touched = true; clearInterval(auto); };
   items.forEach((it, k) => {
     const b = $('.cap__btn', it);
-    b.addEventListener('click', () => { stopAuto(); set(k); });
-    it.addEventListener('mouseenter', (e) => { if (matchMedia('(hover: hover)').matches) { stopAuto(); set(k); } });
+    b.addEventListener('click', () => set(k));
+    it.addEventListener('mouseenter', (e) => { if (matchMedia('(hover: hover)').matches) set(k); });
   });
-  if (!reduced) whenVisible(cap, () => { if (!touched) { clearInterval(auto); auto = setInterval(() => set((cur + 1) % items.length), 4200); } }, () => clearInterval(auto), 0.3);
 }
 
 /* ---------- CRM demo ---------- */
@@ -209,7 +193,7 @@ if (demo) {
   const play = async () => {
     const id = ++runId;
     const alive = () => playing && id === runId;
-    while (alive()) {
+    if (alive()) {
       reset();
       await wait(900); if (!alive()) return;
       // 1 · a contact arrives from the web form
@@ -244,8 +228,8 @@ if (demo) {
       // 4 · a follow-up is set for the new contact
       card.classList.add('has-follow');
       toast('<i class="cd__ic cd__ic--auto">↻</i><span><b>Follow-up set</b> Noor Hendriks · Tue 09:00</span>', 'is-auto');
-      await wait(3600);
     }
+    playing = false;
   };
   if (reduced) {
     // show a meaningful still: the won deal and the ticked task
@@ -283,3 +267,21 @@ if (counters.length && !reduced) {
   }), { threshold: 0.6 });
   counters.forEach((c) => io.observe(c));
 }
+
+/* ---------- Ledger: each chore is struck through in turn, then the total drops ---------- */
+$$('[data-ledger]').forEach((t) => {
+  if (reduced) { t.classList.add('is-done'); return; }
+  new IntersectionObserver(([e], obs) => {
+    if (!e.isIntersecting) return;
+    obs.disconnect();
+    t.classList.add('is-run');
+    const rows = $$('tbody tr', t);
+    setTimeout(() => t.classList.add('is-done'), 500 + rows.length * 420);
+  }, { threshold: 0.55 }).observe(t);
+});
+
+/* ---------- Balloons: placed once, in order, when the figure is in view ---------- */
+$$('[data-balloons]').forEach((f) => {
+  if (reduced) { f.classList.add('is-in'); return; }
+  new IntersectionObserver(([e], obs) => { if (e.isIntersecting) { f.classList.add('is-in'); obs.disconnect(); } }, { threshold: 0.3 }).observe(f);
+});

@@ -19,7 +19,6 @@ const catName = Object.fromEntries(categories.map((c) => [c.id, c.name]));
 ---
 <Base title="Solutions" description="AI systems, business software, workflow automation, integrations and custom applications, engineered around how your business runs.">
   <PageHero
-    eyebrow="Custom systems studio"
     title={['Business infrastructure,', 'engineered around you.']}
     lead="AI agents, CRMs, automations, integrations and custom software. Explained in plain language, built in real code, owned by you."
   >
@@ -28,12 +27,20 @@ const catName = Object.fromEntries(categories.map((c) => [c.id, c.name]));
       <a href="#all" class="btn btn--ghost btn--lg">Browse solutions</a>
     </div>
     <Fragment slot="visual">
-      <div class="hero3d hero3d--inner" data-hero3d>
-        <div class="hero3d__fallback" aria-hidden="true">
-          {categories.map((c, i) => <span class="hero3d__chip" style={`--a:${i * 72 - 90}deg`}>{c.name}</span>)}
-        </div>
-        <span class="hero3d__hint mono" aria-hidden="true">One connected system</span>
-      </div>
+      <nav class="toc" aria-label="Solutions">
+        <span class="mono figcap">Contents — six things we build, and how long they take</span>
+        <ol>
+          {solutions.map((x, i) => (
+            <li>
+              <a href={`/solutions/${x.slug}`}>
+                <span class="mono toc__n">{String(i + 1).padStart(2, '0')}</span>
+                <span class="toc__name">{x.name}</span>
+                <span class="toc__t">{x.timeline}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
     </Fragment>
   </PageHero>
 
@@ -45,7 +52,7 @@ const catName = Object.fromEntries(categories.map((c) => [c.id, c.name]));
           <span class="mono step"><b>01</b> What we build</span>
           <h2 class="h2" data-reveal>Pick the problem. <span class="hl">We’ll engineer the fix.</span></h2>
         </div>
-        <ul class="catchips" data-reveal style="--d:80ms">
+        <ul class="catchips">
           {categories.map((c) => <li>{c.name}</li>)}
         </ul>
       </div>
@@ -55,7 +62,7 @@ const catName = Object.fromEntries(categories.map((c) => [c.id, c.name]));
           const c = caseById[pid];
           const m = c.metrics[pi];
           return (
-            <a href={`/solutions/${s.slug}`} class="sol" data-reveal>
+            <a href={`/solutions/${s.slug}`} class="sol">
               <span class="mono sol__n">{String(i + 1).padStart(2, '0')}</span>
               <div class="sol__main">
                 <span class="mono sol__cat">{catName[s.category]}</span>
@@ -108,7 +115,7 @@ const catName = Object.fromEntries(categories.map((c) => [c.id, c.name]));
     </div>
   </section>
 
-  <section class="paper paper--lilac" data-tone="light">
+  <section class="paper" data-tone="light">
     <HowItWorks num="03" title={['Analyze to', 'flow.']} />
   </section>
 

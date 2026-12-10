@@ -1,5 +1,5 @@
 ---
-// Closing section on every inner page: dark, with lilac lines converging on the message.
+// Closing section on every inner page: a plain black sheet. Big type, one action, no decoration.
 import { links } from '../data/site.js';
 const {
   variant = 'audit', // 'audit' | 'crm' | 'both'
@@ -8,25 +8,18 @@ const {
 } = Astro.props;
 ---
 <section class="end end--cta">
-  <div class="end__glow" aria-hidden="true"></div>
-  <svg class="end__lines" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    {Array.from({ length: 13 }, (_, i) => {
-      const y = 24 + i * 46;
-      return <path d={`M-20 ${y} C 380 ${y}, 470 300, 600 300 S 820 ${600 - y}, 1220 ${600 - y}`} pathLength="1" style={`--i:${i}`} />;
-    })}
-  </svg>
   <div class="wrap end__inner">
-    <span class="eyebrow" data-reveal>{variant === 'crm' ? 'Free forever' : 'Free audit'}</span>
-    <h2 class="h1" data-reveal style="--d:60ms">{title[0]}<br /><span class="hl">{title[1]}</span></h2>
-    <p class="lead end__lead" data-reveal style="--d:120ms">{lead}</p>
-    <div class="btn-row" data-reveal style="--d:180ms">
+    <span class="sx">{variant === 'crm' ? 'Free forever' : 'Free audit · 30 minutes'}</span>
+    <h2 class="hx hx--xl" data-reveal>{title[0]} <span class="hx__dim">{title[1]}</span></h2>
+    <p class="lead end__lead">{lead}</p>
+    <div class="btn-row">
       {variant !== 'crm' && <a href="/audit" class="btn btn--primary btn--lg">Book a free audit <span class="arr">→</span></a>}
       {variant === 'crm' && <a href={links.crmSignup} class="btn btn--primary btn--lg" rel="noopener">Start free <span class="arr">→</span></a>}
       {variant === 'both' && <a href="/crm" class="btn btn--ghost btn--lg">Or start the free CRM</a>}
       {variant === 'audit' && <a href="/work" class="btn btn--ghost btn--lg">See our work</a>}
       {variant === 'crm' && <a href="/audit" class="btn btn--ghost btn--lg">Need it custom? Book an audit</a>}
     </div>
-    <div class="reassure" data-reveal style="--d:220ms">
+    <div class="reassure">
       {variant === 'crm'
         ? <><span>No credit card</span><span>No trial that expires</span><span>Your data stays yours</span></>
         : <><span>30 minutes</span><span>No commitment</span><span>You keep the roadmap</span></>}

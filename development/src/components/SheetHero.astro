@@ -1,0 +1,86 @@
+---
+// Homepage hero: the visitor lands inside the spreadsheet their business runs on today.
+// On scroll, the rows are imported (one by one) and the real AutoFlow CRM takes their place.
+// Desktop runs it as one sticky scroll scene; mobile and reduced motion show it as two plain blocks.
+import AppWindow from './AppWindow.astro';
+import { links } from '../data/site.js';
+
+const cols = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+const head = ['Company', 'Deal', 'Value', 'Owner', 'Stage', 'Notes', 'Next'];
+// Same companies as the CRM demo, typed the way people really type them.
+const rows = [
+  ['Koffie Lab', 'Office refit, 2 floors', '€18,400', 'Lotte', 'proposal', 'revised quote?? ask Daan', 'Fri'],
+  ['Smit Fysio', 'Annual maintenance', '4200', 'DB', 'Qualified', '', 'mon'],
+  ['Studio Noord', 'Showroom lighting', '€9.600', 'Sanne', 'negotiation', 'see whatsapp', 'TODAY'],
+  ['Bakker Logistics', 'Warehouse shelving', '€26,800', 'Daan', 'lead', 'call back!!', '12/12'],
+  ['Mulder Bouw', 'Reception redesign', '7300', 'Lotte', 'Lead', 'duplicate of row 31', ''],
+  ['Visser Installaties', 'Meeting pods x4', '€15,200', 'lotte', 'qualified', 'Mila, email bounced', 'wed'],
+  ['De Haan Advocaten', 'Acoustic panels', '€5,400', 'Sanne', 'Proposal', '', 'thu'],
+];
+const first = 6; // spreadsheet row number of the first data row
+---
+<section class="xs paper" data-xs data-tone="light" aria-labelledby="xs-title">
+  <div class="xs__stage">
+    <div class="xs__sheet">
+      <div class="xs__bar" aria-hidden="true">
+        <span class="xs__file">deals_FINAL_v7 (2).xlsx</span>
+        <span class="xs__edited">Last edited by Lotte, 3 weeks ago</span>
+      </div>
+      <div class="xs__fx" aria-hidden="true">
+        <span class="xs__ref">A1</span><i>fx</i><span class="xs__val">Your business deserves better software.</span>
+      </div>
+
+      <div class="xs__grid">
+        <div class="xr xr--letters" aria-hidden="true"><span class="xn"></span>{cols.map((c) => <span class="xc">{c}</span>)}</div>
+
+        <div class="xr xr--title">
+          <span class="xn" aria-hidden="true">1</span><span class="xn" aria-hidden="true">2</span><span class="xn" aria-hidden="true">3</span>
+          <h1 class="xc xs__h" id="xs-title">
+            <span class="xs__line">Your business</span>
+            <span class="xs__line">deserves</span>
+            <span class="xs__line"><span class="xs__sel">better software.</span></span>
+          </h1>
+        </div>
+        <div class="xr xr--lead"><span class="xn" aria-hidden="true">4</span>
+          <div class="xc xc--lead">
+            <p>Start free on our CRM: bring this sheet, keep your data. When you outgrow it, we engineer the automations and software around it, in code you own.</p>
+          </div>
+          <div class="xc xc--cta">
+            <a href={links.crmSignup} class="btn btn--primary btn--lg" rel="noopener">Start free <span class="arr">→</span></a>
+            <a href="/audit" class="btn btn--ghost btn--lg">Book a free audit</a>
+          </div>
+        </div>
+
+        <div class="xr xr--head" aria-hidden="true"><span class="xn">5</span>{head.map((h) => <span class="xc">{h}</span>)}<span class="xc"></span></div>
+        {rows.map((r, i) => (
+          <div class="xr xr--data" style={`--i:${i}`} aria-hidden="true">
+            <span class="xn">{first + i}</span>
+            {r.map((v) => <span class="xc">{v}</span>)}
+            <span class="xc"></span>
+          </div>
+        ))}
+        <div class="xr xr--data xr--total" style={`--i:${rows.length}`} aria-hidden="true">
+          <span class="xn">{first + rows.length}</span><span class="xc"><b>TOTAL</b></span><span class="xc"></span><span class="xc xc--err">#REF!</span>
+          {Array.from({ length: 5 }, () => <span class="xc"></span>)}
+        </div>
+        {Array.from({ length: 3 }, (_, k) => (
+          <div class="xr xr--empty" aria-hidden="true"><span class="xn">{first + rows.length + 1 + k}</span>{cols.map(() => <span class="xc"></span>)}</div>
+        ))}
+      </div>
+    </div>
+
+    <div class="xs__import" aria-hidden="true">
+      <span class="xs__spin"></span>
+      <span>Importing <b>deals_FINAL_v7 (2).xlsx</b></span>
+      <span class="xs__count"><b data-xs-count>0</b> of {rows.length} deals</span>
+    </div>
+
+    <div class="xs__crm">
+      <AppWindow id="home-app" tab="pipeline" label="AutoFlow CRM, pipeline view, with the imported deals" />
+      <p class="xs__after">
+        <span>Same deals. Proper software. <span class="xs__dim">Free for your whole team, for good.</span></span>
+        <a href={links.crmSignup} class="link-arrow" rel="noopener">Import your sheet <span class="arr">→</span></a>
+      </p>
+    </div>
+  </div>
+</section>

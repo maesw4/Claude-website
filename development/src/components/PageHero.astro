@@ -1,22 +1,21 @@
 ---
-// Inner-page hero: light with a soft lilac wash. Optional right-hand visual via <Fragment slot="visual">.
-const { eyebrow, title = [], lead, fig, crumb, tone = 'light' } = Astro.props;
+// Inner-page hero: a sheet in the drawing set. Title block, sentence-case headline, the last line highlighted.
+// Optional right-hand visual via <Fragment slot="visual">.
+const { eyebrow, title = [], lead, fig, crumb, tone = 'light', sheet, sub } = Astro.props;
 const split = Astro.slots.has('visual');
 ---
 <section class:list={['ph', { paper: tone !== 'dark', 'paper--lilac': tone === 'lilac', 'ph--split': split }]} data-tone={tone === 'dark' ? 'dark' : 'light'}>
-  <div class="ph__bg" aria-hidden="true"></div>
   <div class="wrap ph__grid">
     <div class="ph__copy">
-      {crumb && <div class="mono ph__crumb" data-reveal><a href={crumb[1]}>{crumb[0]}</a> <span>/</span> <b>{crumb[2]}</b></div>}
-      {!crumb && fig && <span class="mono step" data-reveal><b>{fig[0]}</b> {fig[1]}</span>}
-      {eyebrow && <span class="eyebrow" data-reveal>{eyebrow}</span>}
-      <h1 class="h1 ph__title" data-reveal style="--d:60ms">
-        {title.map((line, i) => <span class:list={['ph__line', { hl: i === title.length - 1 && title.length > 1 }]}>{line}</span>)}
+      {crumb && <div class="mono ph__crumb"><a href={crumb[1]}>{crumb[0]}</a> <span>/</span> <b>{crumb[2]}</b></div>}
+      {eyebrow && <span class="sx">{eyebrow}</span>}
+      <h1 class="ph__title" data-reveal>
+        {title.map((line, i) => (i === title.length - 1 && title.length > 1 ? <mark class="mk">{line}</mark> : line + ' '))}
       </h1>
-      {lead && <p class="lead ph__lead" data-reveal style="--d:120ms" set:html={lead} />}
-      {Astro.slots.has('default') && <div class="ph__slot" data-reveal style="--d:180ms"><slot /></div>}
+      {lead && <p class="lead ph__lead" set:html={lead} />}
+      {Astro.slots.has('default') && <div class="ph__slot"><slot /></div>}
     </div>
-    {split && <div class="ph__visual" data-reveal style="--d:140ms"><slot name="visual" /></div>}
+    {split && <div class="ph__visual"><slot name="visual" /></div>}
   </div>
   <slot name="after" />
 </section>
