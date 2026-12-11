@@ -5,6 +5,7 @@ import Film from '../components/Film.astro';
 import Team from '../components/Team.astro';
 import FilmGrow from '../components/FilmGrow.astro';
 import SheetHero from '../components/SheetHero.astro';
+import HowItWorks from '../components/HowItWorks.astro';
 import { solutions, categories } from '../data/solutions.js';
 import { links } from '../data/site.js';
 import { videos, people } from '../data/videos.js';
@@ -173,6 +174,9 @@ const homemade = caseById.homemade;
     </div>
   </section>
 
+
+  {/* ============ 7 · HOW IT WORKS (dark, horizontal on scroll) ============ */}
+  <HowItWorks />
 
   {/* ============ 8 · PROOF (light, editorial) ============ */}
   <section class="pr paper" data-tone="light" aria-labelledby="pr-title">
